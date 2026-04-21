@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Debat – Fokus Sekolah & Siswa</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f7; color: #1a1a1a; padding: 1rem; }
+  .container { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; margin-bottom: 1.25rem; }
+  .mosi-tabs { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .mosi-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid #d1d1d6; font-size: 13px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; }
+  .mosi-tab.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .mosi-section { display: none; }
+  .mosi-section.visible { display: block; }
+  .mosi-box { background: #fff; border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; border: 1px solid #e5e5ea; }
+  .mosi-box .label { font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .mosi-box .text { font-size: 14px; font-weight: 600; color: #1a1a1a; line-height: 1.4; }
+  .mosi-box .focus { margin-top: 8px; font-size: 12px; color: #0a52a1; background: #e8f0fb; display: inline-block; padding: 3px 10px; border-radius: 20px; }
+  .side-tabs { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .side-tab { padding: 7px 0; border-radius: 10px; border: 1px solid #d1d1d6; font-size: 13px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; flex: 1; text-align: center; }
+  .side-tab.active-pro { background: #e6f9f0; color: #0a5c3c; border-color: #1a8f5e; }
+  .side-tab.active-con { background: #fdeaea; color: #6b1a1a; border-color: #c0392b; }
+  .side-section { display: none; }
+  .side-section.visible { display: block; }
+  .arg-card { background: #fff; border-radius: 12px; border: 1px solid #e5e5ea; padding: 1rem 1.1rem; margin-bottom: 10px; }
+  .arg-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
+  .badge-pro { background: #e6f9f0; color: #1a8f5e; }
+  .badge-con { background: #fdeaea; color: #c0392b; }
+  .arg-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+  .arg-body { font-size: 13px; color: #444; line-height: 1.6; }
+  .contoh { background: #f5f5f7; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 12px; color: #555; border-left: 3px solid #aaa; }
+  .contoh b { color: #1a1a1a; }
+  h3 { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Materi Debat SMA</h1>
+  <p class="subtitle">Fokus: lingkungan sekolah & manfaat langsung bagi siswa</p>
+
+  <div class="mosi-tabs">
+    <div class="mosi-tab active" onclick="showMosi('m1', this)">📱 Mosi 1</div>
+    <div class="mosi-tab" onclick="showMosi('m2', this)">💻 Mosi 2</div>
+    <div class="mosi-tab" onclick="showMosi('m3', this)">🚌 Mosi 3</div>
+  </div>
+
+  <!-- MOSI 1 -->
+  <div id="m1" class="mosi-section visible">
+    <div class="mosi-box">
+      <div class="label">Mosi 1</div>
+      <div class="text">Apakah relevan penggunaan handphone di sekolah?</div>
+      <div class="focus">🎯 Fokus: dampak langsung di kelas & pada siswa</div>
+    </div>
+    <div class="side-tabs">
+      <div class="side-tab active-pro" onclick="showSide('m1','pro',this,'active-pro')">✦ Pro</div>
+      <div class="side-tab" onclick="showSide('m1','con',this,'active-con')">✦ Kontra</div>
+    </div>
+    <div id="m1-pro" class="side-section visible">
+      <h3>Pro — Handphone relevan di sekolah</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Membantu siswa belajar lebih mandiri di kelas</span></div>
+        <div class="arg-body">Saat guru menjelaskan istilah baru, siswa bisa langsung mencari penjelasan tambahan tanpa harus menunggu jam perpustakaan. Proses belajar jadi aktif, bukan pasif.</div>
+        <div class="contoh"><b>Contoh:</b> Saat pelajaran biologi, siswa langsung memutar video animasi sel membelah — jauh lebih jelas dari gambar di buku teks.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Memudahkan koordinasi kegiatan sekolah</span></div>
+        <div class="arg-body">Pengumuman kelas, tugas kelompok, dan jadwal kegiatan sekolah kini berjalan lewat grup chat. Tanpa handphone, siswa kesulitan mendapat informasi penting dari OSIS atau wali kelas secara cepat.</div>
+        <div class="contoh"><b>Contoh:</b> Perubahan jadwal ulangan mendadak bisa langsung diinfokan ke semua siswa dalam hitungan detik.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Melatih disiplin digital sejak dini</span></div>
+        <div class="arg-body">Memberi siswa handphone dengan aturan jelas mengajarkan kapan waktunya fokus dan kapan teknologi boleh digunakan — keterampilan yang justru tidak bisa diajarkan dengan cara melarang sepenuhnya.</div>
+        <div class="contoh"><b>Contoh:</b> Kebijakan "HP disimpan saat guru mengajar, boleh digunakan saat diskusi kelompok" melatih siswa menghormati konteks.</div>
+      </div>
+    </div>
+    <div id="m1-con" class="side-section">
+      <h3>Kontra — Handphone mengganggu di sekolah</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Distraksi nyata yang menurunkan fokus belajar</span></div>
+        <div class="arg-body">Notifikasi media sosial dan game sulit diabaikan remaja. Bahkan jika tidak disentuh, keberadaan HP di meja sudah terbukti mengurangi kapasitas kognitif siswa untuk fokus pada pelajaran.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang menerima notifikasi pesan saat ujian terpecah konsentrasinya meski tidak membalas.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Memicu perundungan di sekolah secara instan</span></div>
+        <div class="arg-body">Foto atau video memalukan bisa disebarkan ke seluruh sekolah dalam hitungan menit tanpa sepengetahuan korban. Kecepatan penyebaran ini membuat perundungan berbasis HP jauh lebih merusak.</div>
+        <div class="contoh"><b>Contoh:</b> Momen canggung siswa di kelas bisa jadi bahan ejekan viral di grup angkatan sebelum jam pelajaran berakhir.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Merusak interaksi sosial langsung antar siswa</span></div>
+        <div class="arg-body">Jam istirahat yang seharusnya jadi waktu bersosialisasi dihabiskan menatap layar. Siswa kehilangan kesempatan membangun persahabatan nyata dan kemampuan berkomunikasi tatap muka.</div>
+        <div class="contoh"><b>Contoh:</b> Kantin penuh siswa yang duduk bersama tapi masing-masing asyik dengan HPnya — tidak ada percakapan bermakna.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOSI 2 -->
+  <div id="m2" class="mosi-section">
+    <div class="mosi-box">
+      <div class="label">Mosi 2</div>
+      <div class="text">Apakah teknologi dalam pembelajaran lebih efektif daripada metode tradisional?</div>
+      <div class="focus">🎯 Fokus: pengalaman belajar siswa di kelas sehari-hari</div>
+    </div>
+    <div class="side-tabs">
+      <div class="side-tab active-pro" onclick="showSide('m2','pro',this,'active-pro')">✦ Pro</div>
+      <div class="side-tab" onclick="showSide('m2','con',this,'active-con')">✦ Kontra</div>
+    </div>
+    <div id="m2-pro" class="side-section visible">
+      <h3>Pro — Teknologi lebih efektif untuk siswa di kelas</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Konsep abstrak jadi nyata lewat animasi dan simulasi</span></div>
+        <div class="arg-body">Materi seperti gravitasi, reaksi kimia, atau peristiwa sejarah jauh lebih mudah dipahami lewat video dan simulasi dibanding deskripsi teks. Teknologi membuat hal tak terlihat menjadi nyata bagi siswa.</div>
+        <div class="contoh"><b>Contoh:</b> Simulasi gempa bumi di aplikasi geografi lebih berkesan dan mudah diingat dibanding membaca teks deskripsi di buku paket.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Siswa bisa mengulang materi sesuai kebutuhan sendiri</span></div>
+        <div class="arg-body">Video pembelajaran bisa ditonton ulang berkali-kali. Siswa yang tertinggal tidak perlu malu bertanya ulang — mereka bisa belajar mandiri di rumah sesuai kecepatannya sendiri.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang tidak paham rumus fisika memutar ulang video penjelasan tanpa mengganggu proses belajar teman sekelasnya.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Umpan balik instan membuat siswa tahu kelemahannya langsung</span></div>
+        <div class="arg-body">Platform kuis digital langsung menampilkan mana soal yang salah dan pembahasannya. Siswa bisa langsung memperbaiki pemahaman saat materi masih segar, bukan beberapa hari kemudian.</div>
+        <div class="contoh"><b>Contoh:</b> Quizlet atau Google Form langsung menunjukkan bagian yang perlu dipelajari ulang — siswa bisa bertindak saat itu juga.</div>
+      </div>
+    </div>
+    <div id="m2-con" class="side-section">
+      <h3>Kontra — Metode tradisional masih lebih efektif untuk siswa</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Menulis tangan membuat siswa lebih paham dan ingat materi</span></div>
+        <div class="arg-body">Saat mencatat dengan tangan, otak dipaksa memilih apa yang penting dan memparafrasa dalam bahasa sendiri. Proses aktif ini jauh lebih efektif untuk memori jangka panjang dibanding mengetik atau screenshot slide.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang merangkum sejarah dengan tulisan tangan jauh lebih siap ujian uraian dibanding yang hanya menyimpan foto slide presentasi.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Diskusi tatap muka melatih berpikir kritis lebih dalam</span></div>
+        <div class="arg-body">Berdebat dan merespons langsung di kelas melatih siswa berpikir cepat, menyusun argumen, dan mendengar perspektif berbeda — sesuatu yang tidak bisa diduplikasi oleh komentar di forum online.</div>
+        <div class="contoh"><b>Contoh:</b> Diskusi kelompok teks sastra di kelas menghasilkan pemahaman jauh lebih kaya dibanding siswa membaca analisis yang sudah jadi di internet.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Teknologi di tangan siswa sering jadi pelarian, bukan alat belajar</span></div>
+        <div class="arg-body">Tanpa pengawasan ketat, siswa SMA mudah tergoda membuka konten tidak relevan saat diberi akses perangkat. Teknologi lebih sering menjadi sumber distraksi daripada alat pembelajaran yang efektif.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang diminta "cari referensi di internet" sering berakhir di media sosial atau menonton video dalam 5 menit pertama.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOSI 3 -->
+  <div id="m3" class="mosi-section">
+    <div class="mosi-box">
+      <div class="label">Mosi 3</div>
+      <div class="text">Perlukah program study tour di tingkat SMA?</div>
+      <div class="focus">🎯 Fokus: manfaat & dampak langsung bagi siswa SMA</div>
+    </div>
+    <div class="side-tabs">
+      <div class="side-tab active-pro" onclick="showSide('m3','pro',this,'active-pro')">✦ Pro</div>
+      <div class="side-tab" onclick="showSide('m3','con',this,'active-con')">✦ Kontra</div>
+    </div>
+    <div id="m3-pro" class="side-section visible">
+      <h3>Pro — Study tour perlu bagi siswa SMA</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Membuka wawasan nyata yang tidak bisa diberikan buku</span></div>
+        <div class="arg-body">Melihat langsung lab kampus, pabrik, atau museum memberikan gambaran nyata tentang dunia yang jauh lebih kuat daripada foto di buku. Siswa SMA yang sedang menentukan arah masa depan sangat butuh referensi nyata ini.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang mengunjungi fakultas kedokteran dan melihat langsung lab anatomi bisa lebih yakin — atau sadar lebih awal — apakah jurusan itu cocok untuknya.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Membangun kemandirian dan kepercayaan diri siswa</span></div>
+        <div class="arg-body">Bagi banyak siswa, study tour adalah pertama kalinya bepergian jauh tanpa orang tua dan bertanggung jawab atas diri sendiri. Pengalaman ini membangun kematangan yang tidak bisa diajarkan di ruang kelas manapun.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang biasanya bergantung pada orang tua bisa tumbuh percaya diri setelah berhasil menavigasi kota baru bersama teman-temannya.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Mempererat hubungan siswa di luar tekanan akademik</span></div>
+        <div class="arg-body">Perjalanan bersama menciptakan ikatan yang mempererat persahabatan. Siswa yang merasa terhubung secara sosial di sekolah terbukti lebih termotivasi belajar dan punya kesehatan mental yang lebih baik.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang awalnya tidak akrab menjadi teman dekat setelah bersama menghadapi tantangan perjalanan.</div>
+      </div>
+    </div>
+    <div id="m3-con" class="side-section">
+      <h3>Kontra — Study tour tidak selalu perlu bagi siswa SMA</h3>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Menciptakan kesenjangan dan tekanan sosial antar siswa</span></div>
+        <div class="arg-body">Siswa yang tidak ikut karena biaya merasa tersisih dan minder. Alih-alih mempererat hubungan, study tour bisa mempertegas batas antara siswa mampu dan tidak mampu dalam satu kelas yang sama.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa yang tidak ikut harus menghadapi kelas yang penuh cerita dan foto teman selama berhari-hari — perasaan tersisih yang nyata.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Manfaat edukatifnya sering tidak dirasakan siswa secara nyata</span></div>
+        <div class="arg-body">Tanpa tujuan belajar yang jelas, siswa hanya menikmati perjalanan tanpa menyerap pelajaran bermakna. Banyak siswa pulang dengan foto dan oleh-oleh, bukan pengetahuan atau refleksi baru.</div>
+        <div class="contoh"><b>Contoh:</b> Kunjungan ke museum yang dihabiskan foto-foto tanpa panduan belajar tidak berbeda dengan piknik biasa.</div>
+      </div>
+      <div class="arg-card">
+        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Waktu siswa lebih baik untuk persiapan akademik</span></div>
+        <div class="arg-body">Kelas XI–XII adalah masa krusial persiapan ujian dan seleksi perguruan tinggi. Waktu yang dihabiskan untuk perjalanan multi-hari lebih produktif jika digunakan untuk pendalaman materi atau try out.</div>
+        <div class="contoh"><b>Contoh:</b> Siswa kelas XII yang study tour seminggu sebelum UTBK kehilangan waktu belajar kritis yang tidak bisa tergantikan.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showMosi(id, el) {
+  document.querySelectorAll('.mosi-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.mosi-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  el.classList.add('active');
+}
+function showSide(mosi, side, el, activeClass) {
+  document.getElementById(mosi+'-pro').classList.remove('visible');
+  document.getElementById(mosi+'-con').classList.remove('visible');
+  document.getElementById(mosi+'-'+side).classList.add('visible');
+  el.closest('.mosi-section').querySelectorAll('.side-tab').forEach(t => { t.className = 'side-tab'; });
+  el.classList.add(activeClass);
+}
+</script>
+</body>
+                                                                                                                                   </html>
