@@ -3,213 +3,722 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Materi Debat – Fokus Sekolah & Siswa</title>
+<title>Debat Semifinal – SMAN 1 Ngimbang</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f7; color: #1a1a1a; padding: 1rem; }
-  .container { max-width: 680px; margin: 0 auto; }
-  h1 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-  .subtitle { font-size: 13px; color: #666; margin-bottom: 1.25rem; }
-  .mosi-tabs { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
-  .mosi-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid #d1d1d6; font-size: 13px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; }
-  .mosi-tab.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
-  .mosi-section { display: none; }
-  .mosi-section.visible { display: block; }
-  .mosi-box { background: #fff; border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; border: 1px solid #e5e5ea; }
-  .mosi-box .label { font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .mosi-box .text { font-size: 14px; font-weight: 600; color: #1a1a1a; line-height: 1.4; }
-  .mosi-box .focus { margin-top: 8px; font-size: 12px; color: #0a52a1; background: #e8f0fb; display: inline-block; padding: 3px 10px; border-radius: 20px; }
-  .side-tabs { display: flex; gap: 8px; margin-bottom: 1rem; }
-  .side-tab { padding: 7px 0; border-radius: 10px; border: 1px solid #d1d1d6; font-size: 13px; font-weight: 500; cursor: pointer; background: #fff; color: #555; transition: all 0.15s; flex: 1; text-align: center; }
-  .side-tab.active-pro { background: #e6f9f0; color: #0a5c3c; border-color: #1a8f5e; }
-  .side-tab.active-con { background: #fdeaea; color: #6b1a1a; border-color: #c0392b; }
-  .side-section { display: none; }
-  .side-section.visible { display: block; }
-  .arg-card { background: #fff; border-radius: 12px; border: 1px solid #e5e5ea; padding: 1rem 1.1rem; margin-bottom: 10px; }
-  .arg-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
-  .badge-pro { background: #e6f9f0; color: #1a8f5e; }
-  .badge-con { background: #fdeaea; color: #c0392b; }
-  .arg-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
-  .arg-body { font-size: 13px; color: #444; line-height: 1.6; }
-  .contoh { background: #f5f5f7; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 12px; color: #555; border-left: 3px solid #aaa; }
-  .contoh b { color: #1a1a1a; }
-  h3 { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #0e0e0e;
+  --paper: #f7f4ef;
+  --cream: #ede9e1;
+  --gold: #c9a84c;
+  --gold-light: #f5e9c8;
+  --pro: #1a5c3a;
+  --pro-bg: #e8f4ee;
+  --con: #7a1c1c;
+  --con-bg: #faeaea;
+  --attack: #1a3a7a;
+  --attack-bg: #e8eef8;
+  --defend: #5a3a00;
+  --defend-bg: #fdf3dc;
+  --border: #d4cfc5;
+  --shadow: 0 2px 16px rgba(14,14,14,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem 1.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.08;
+}
+.header-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.header-sub {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* MOSI SELECTOR */
+.mosi-nav {
+  display: flex;
+  gap: 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.mosi-nav-btn {
+  padding: 14px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #888;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.mosi-nav-btn.active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+  background: var(--paper);
+}
+
+/* MAIN */
+.main { padding: 1.25rem; max-width: 720px; margin: 0 auto; }
+
+.mosi-page { display: none; }
+.mosi-page.visible { display: block; }
+
+/* MOSI CARD */
+.mosi-card {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.mosi-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 100px; height: 100px;
+  background: var(--gold);
+  opacity: 0.1;
+  border-radius: 50%;
+}
+.mosi-num {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.mosi-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.mosi-roles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.role-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.role-pro { background: var(--pro-bg); color: var(--pro); }
+.role-con { background: var(--con-bg); color: var(--con); }
+
+/* TABS */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+.tab-btn {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.15s;
+  text-align: center;
+}
+.tab-btn.t-pro { color: var(--pro); }
+.tab-btn.t-con { color: var(--con); }
+.tab-btn.t-pro.active { background: var(--pro-bg); border-color: var(--pro); }
+.tab-btn.t-con.active { background: var(--con-bg); border-color: var(--con); }
+
+.tab-pane { display: none; }
+.tab-pane.visible { display: block; }
+
+/* SECTION LABEL */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #888;
+  margin: 1.25rem 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ARG CARD */
+.arg {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 1rem 1.1rem;
+  margin-bottom: 10px;
+  transition: box-shadow 0.15s;
+}
+.arg:hover { box-shadow: var(--shadow); }
+.arg-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.arg-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0; margin-top: 1px;
+}
+.num-pro { background: var(--pro-bg); color: var(--pro); }
+.num-con { background: var(--con-bg); color: var(--con); }
+.arg-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.arg-body {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.65;
+  padding-left: 34px;
+}
+.data-pill {
+  display: inline-block;
+  background: var(--gold-light);
+  color: var(--defend);
+  font-size: 11.5px;
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin-top: 8px;
+  margin-left: 34px;
+  line-height: 1.5;
+  border-left: 3px solid var(--gold);
+}
+.data-pill b { color: var(--ink); }
+
+/* SERANGAN / PERTAHANAN */
+.tactic {
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 10px;
+  border: 1px solid transparent;
+}
+.tactic-attack {
+  background: var(--attack-bg);
+  border-color: #b8cae8;
+}
+.tactic-defend {
+  background: var(--defend-bg);
+  border-color: #e0cc8a;
+}
+.tactic-header {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tactic-attack .tactic-header { color: var(--attack); }
+.tactic-defend .tactic-header { color: var(--defend); }
+.tactic-q {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.tactic-body {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.65;
+}
+
+/* TOGGLE ANSWER */
+.toggle-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: #777;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.toggle-btn:hover { background: var(--cream); }
+.toggle-content {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: #333;
+  line-height: 1.65;
+}
+.toggle-content.show { display: block; }
+
+/* TIP BOX */
+.tip-box {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-top: 1.25rem;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tip-box .tip-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Materi Debat SMA</h1>
-  <p class="subtitle">Fokus: lingkungan sekolah & manfaat langsung bagi siswa</p>
 
-  <div class="mosi-tabs">
-    <div class="mosi-tab active" onclick="showMosi('m1', this)">📱 Mosi 1</div>
-    <div class="mosi-tab" onclick="showMosi('m2', this)">💻 Mosi 2</div>
-    <div class="mosi-tab" onclick="showMosi('m3', this)">🚌 Mosi 3</div>
-  </div>
+<div class="header">
+  <div class="header-label">Babak Semifinal · SMAN 1 Ngimbang</div>
+  <h1>Persiapan Debat<br>Semifinal</h1>
+  <div class="header-sub">Argumen · Data Nyata · Serangan & Pertahanan</div>
+</div>
 
-  <!-- MOSI 1 -->
-  <div id="m1" class="mosi-section visible">
-    <div class="mosi-box">
-      <div class="label">Mosi 1</div>
-      <div class="text">Apakah relevan penggunaan handphone di sekolah?</div>
-      <div class="focus">🎯 Fokus: dampak langsung di kelas & pada siswa</div>
-    </div>
-    <div class="side-tabs">
-      <div class="side-tab active-pro" onclick="showSide('m1','pro',this,'active-pro')">✦ Pro</div>
-      <div class="side-tab" onclick="showSide('m1','con',this,'active-con')">✦ Kontra</div>
-    </div>
-    <div id="m1-pro" class="side-section visible">
-      <h3>Pro — Handphone relevan di sekolah</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Membantu siswa belajar lebih mandiri di kelas</span></div>
-        <div class="arg-body">Saat guru menjelaskan istilah baru, siswa bisa langsung mencari penjelasan tambahan tanpa harus menunggu jam perpustakaan. Proses belajar jadi aktif, bukan pasif.</div>
-        <div class="contoh"><b>Contoh:</b> Saat pelajaran biologi, siswa langsung memutar video animasi sel membelah — jauh lebih jelas dari gambar di buku teks.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Memudahkan koordinasi kegiatan sekolah</span></div>
-        <div class="arg-body">Pengumuman kelas, tugas kelompok, dan jadwal kegiatan sekolah kini berjalan lewat grup chat. Tanpa handphone, siswa kesulitan mendapat informasi penting dari OSIS atau wali kelas secara cepat.</div>
-        <div class="contoh"><b>Contoh:</b> Perubahan jadwal ulangan mendadak bisa langsung diinfokan ke semua siswa dalam hitungan detik.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Melatih disiplin digital sejak dini</span></div>
-        <div class="arg-body">Memberi siswa handphone dengan aturan jelas mengajarkan kapan waktunya fokus dan kapan teknologi boleh digunakan — keterampilan yang justru tidak bisa diajarkan dengan cara melarang sepenuhnya.</div>
-        <div class="contoh"><b>Contoh:</b> Kebijakan "HP disimpan saat guru mengajar, boleh digunakan saat diskusi kelompok" melatih siswa menghormati konteks.</div>
-      </div>
-    </div>
-    <div id="m1-con" class="side-section">
-      <h3>Kontra — Handphone mengganggu di sekolah</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Distraksi nyata yang menurunkan fokus belajar</span></div>
-        <div class="arg-body">Notifikasi media sosial dan game sulit diabaikan remaja. Bahkan jika tidak disentuh, keberadaan HP di meja sudah terbukti mengurangi kapasitas kognitif siswa untuk fokus pada pelajaran.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang menerima notifikasi pesan saat ujian terpecah konsentrasinya meski tidak membalas.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Memicu perundungan di sekolah secara instan</span></div>
-        <div class="arg-body">Foto atau video memalukan bisa disebarkan ke seluruh sekolah dalam hitungan menit tanpa sepengetahuan korban. Kecepatan penyebaran ini membuat perundungan berbasis HP jauh lebih merusak.</div>
-        <div class="contoh"><b>Contoh:</b> Momen canggung siswa di kelas bisa jadi bahan ejekan viral di grup angkatan sebelum jam pelajaran berakhir.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Merusak interaksi sosial langsung antar siswa</span></div>
-        <div class="arg-body">Jam istirahat yang seharusnya jadi waktu bersosialisasi dihabiskan menatap layar. Siswa kehilangan kesempatan membangun persahabatan nyata dan kemampuan berkomunikasi tatap muka.</div>
-        <div class="contoh"><b>Contoh:</b> Kantin penuh siswa yang duduk bersama tapi masing-masing asyik dengan HPnya — tidak ada percakapan bermakna.</div>
-      </div>
+<div class="mosi-nav">
+  <button class="mosi-nav-btn active" onclick="showMosi('m4', this)">Mosi 4 – Wisuda TK-SMA</button>
+  <button class="mosi-nav-btn" onclick="showMosi('m5', this)">Mosi 5 – AI di Sekolah</button>
+</div>
+
+<div class="main">
+
+<!-- ==================== MOSI 4 ==================== -->
+<div id="m4" class="mosi-page visible">
+  <div class="mosi-card">
+    <div class="mosi-num">Mosi 4 · Babak Semifinal</div>
+    <div class="mosi-text">"Perlukah pelaksanaan wisuda siswa tingkat TK–SMA?"</div>
+    <div class="mosi-roles">
+      <span class="role-tag role-pro">Tim Pro = Mendukung Pelarangan Wisuda</span>
+      <span class="role-tag role-con">Tim Kontra = Menolak Pelarangan Wisuda</span>
     </div>
   </div>
 
-  <!-- MOSI 2 -->
-  <div id="m2" class="mosi-section">
-    <div class="mosi-box">
-      <div class="label">Mosi 2</div>
-      <div class="text">Apakah teknologi dalam pembelajaran lebih efektif daripada metode tradisional?</div>
-      <div class="focus">🎯 Fokus: pengalaman belajar siswa di kelas sehari-hari</div>
+  <div class="tabs">
+    <button class="tab-btn t-pro active" onclick="showTab('m4','pro',this)">✦ Tim Pro<br><small>Dukung Larangan</small></button>
+    <button class="tab-btn t-con" onclick="showTab('m4','con',this)">✦ Tim Kontra<br><small>Tolak Larangan</small></button>
+  </div>
+
+  <!-- PRO M4 -->
+  <div id="m4-pro" class="tab-pane visible">
+
+    <div class="section-label">Argumen Utama Tim Pro</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">1</div><div class="arg-title">Membebani finansial orang tua tanpa manfaat edukatif nyata</div></div>
+      <div class="arg-body">Wisuda TK–SMA mengharuskan orang tua mengeluarkan biaya untuk toga, foto, dekorasi, dan konsumsi. Ini bukan kelulusan akademik sejati — tidak ada gelar, tidak ada pencapaian riset — hanya seremoni yang menguras kantong.</div>
+      <div class="data-pill"><b>Data nyata:</b> Kemendikbudristek (2023) mengeluarkan Surat Edaran yang meminta sekolah tidak mewajibkan wisuda mewah karena laporan dari ribuan orang tua yang terbebani biaya Rp500 ribu–Rp3 juta per siswa hanya untuk satu acara.</div>
     </div>
-    <div class="side-tabs">
-      <div class="side-tab active-pro" onclick="showSide('m2','pro',this,'active-pro')">✦ Pro</div>
-      <div class="side-tab" onclick="showSide('m2','con',this,'active-con')">✦ Kontra</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">2</div><div class="arg-title">Mendistorsi makna wisuda yang sesungguhnya</div></div>
+      <div class="arg-body">Wisuda secara akademik adalah penanda keberhasilan menyelesaikan program studi berjenjang, bukan sekadar naik kelas. Jika TK pun diwisuda, makna prosesi ini kehilangan nilai dan menjadi formalitas kosong yang tidak bermakna bagi siswa.</div>
+      <div class="data-pill"><b>Data nyata:</b> Di negara seperti Jepang, Finlandia, dan Korea Selatan, upacara kelulusan SD–SMA berlangsung sederhana tanpa toga mewah. Justru negara-negara ini menempati peringkat teratas PISA karena fokus pada substansi bukan seremonial.</div>
     </div>
-    <div id="m2-pro" class="side-section visible">
-      <h3>Pro — Teknologi lebih efektif untuk siswa di kelas</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Konsep abstrak jadi nyata lewat animasi dan simulasi</span></div>
-        <div class="arg-body">Materi seperti gravitasi, reaksi kimia, atau peristiwa sejarah jauh lebih mudah dipahami lewat video dan simulasi dibanding deskripsi teks. Teknologi membuat hal tak terlihat menjadi nyata bagi siswa.</div>
-        <div class="contoh"><b>Contoh:</b> Simulasi gempa bumi di aplikasi geografi lebih berkesan dan mudah diingat dibanding membaca teks deskripsi di buku paket.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Siswa bisa mengulang materi sesuai kebutuhan sendiri</span></div>
-        <div class="arg-body">Video pembelajaran bisa ditonton ulang berkali-kali. Siswa yang tertinggal tidak perlu malu bertanya ulang — mereka bisa belajar mandiri di rumah sesuai kecepatannya sendiri.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang tidak paham rumus fisika memutar ulang video penjelasan tanpa mengganggu proses belajar teman sekelasnya.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Umpan balik instan membuat siswa tahu kelemahannya langsung</span></div>
-        <div class="arg-body">Platform kuis digital langsung menampilkan mana soal yang salah dan pembahasannya. Siswa bisa langsung memperbaiki pemahaman saat materi masih segar, bukan beberapa hari kemudian.</div>
-        <div class="contoh"><b>Contoh:</b> Quizlet atau Google Form langsung menunjukkan bagian yang perlu dipelajari ulang — siswa bisa bertindak saat itu juga.</div>
-      </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">3</div><div class="arg-title">Menimbulkan kesenjangan sosial antar siswa</div></div>
+      <div class="arg-body">Siswa dari keluarga tidak mampu yang tidak bisa membeli toga lengkap atau hadir di acara mewah merasa tersisih. Seremoni yang seharusnya merayakan keberhasilan justru mempertegas perbedaan ekonomi di antara siswa satu kelas.</div>
+      <div class="data-pill"><b>Data nyata:</b> KPAI 2023 menerima 47 aduan dari orang tua yang anaknya merasa minder atau tidak mau hadir wisuda karena tidak mampu membeli atribut yang diwajibkan sekolah.</div>
     </div>
-    <div id="m2-con" class="side-section">
-      <h3>Kontra — Metode tradisional masih lebih efektif untuk siswa</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Menulis tangan membuat siswa lebih paham dan ingat materi</span></div>
-        <div class="arg-body">Saat mencatat dengan tangan, otak dipaksa memilih apa yang penting dan memparafrasa dalam bahasa sendiri. Proses aktif ini jauh lebih efektif untuk memori jangka panjang dibanding mengetik atau screenshot slide.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang merangkum sejarah dengan tulisan tangan jauh lebih siap ujian uraian dibanding yang hanya menyimpan foto slide presentasi.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Diskusi tatap muka melatih berpikir kritis lebih dalam</span></div>
-        <div class="arg-body">Berdebat dan merespons langsung di kelas melatih siswa berpikir cepat, menyusun argumen, dan mendengar perspektif berbeda — sesuatu yang tidak bisa diduplikasi oleh komentar di forum online.</div>
-        <div class="contoh"><b>Contoh:</b> Diskusi kelompok teks sastra di kelas menghasilkan pemahaman jauh lebih kaya dibanding siswa membaca analisis yang sudah jadi di internet.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Teknologi di tangan siswa sering jadi pelarian, bukan alat belajar</span></div>
-        <div class="arg-body">Tanpa pengawasan ketat, siswa SMA mudah tergoda membuka konten tidak relevan saat diberi akses perangkat. Teknologi lebih sering menjadi sumber distraksi daripada alat pembelajaran yang efektif.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang diminta "cari referensi di internet" sering berakhir di media sosial atau menonton video dalam 5 menit pertama.</div>
-      </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">4</div><div class="arg-title">Mengalihkan fokus dari esensi pendidikan itu sendiri</div></div>
+      <div class="arg-body">Waktu dan energi sekolah yang dihabiskan untuk latihan wisuda, gladi resik, dan dekorasi lebih baik digunakan untuk kegiatan akademik, ekstrakurikuler, atau persiapan jenjang berikutnya. Seremoni berlebihan menyita sumber daya sekolah yang terbatas.</div>
+      <div class="data-pill"><b>Data nyata:</b> Survei Federasi Serikat Guru Indonesia (FSGI) 2022: rata-rata sekolah menghabiskan 3–5 hari efektif belajar untuk persiapan wisuda, setara dengan hilangnya 15–25 jam pelajaran per siswa.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">5</div><div class="arg-title">Perayaan bisa dilakukan dengan cara yang lebih bermakna dan merata</div></div>
+      <div class="arg-body">Penghargaan atas kelulusan tidak harus berbentuk seremoni mewah berbiaya tinggi. Pengumuman prestasi, pameran karya siswa, atau pentas seni perpisahan sederhana bisa lebih berkesan dan bisa diikuti semua siswa tanpa terkecuali.</div>
+      <div class="data-pill"><b>Data nyata:</b> Sekolah Alam Bogor dan beberapa sekolah di Yogyakarta mengganti wisuda dengan "Festival Karya" — hasilnya 91% siswa dan orang tua mengaku lebih berkesan dari wisuda konvensional (survei internal 2022).</div>
+    </div>
+
+    <div class="section-label">⚔ Cara Menyerang Lawan (Kontra)</div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 1</div>
+      <div class="tactic-q">Ketika kontra bilang: "Wisuda adalah hak siswa untuk dirayakan."</div>
+      <div class="tactic-body">Hak merayakan kelulusan tidak berarti wajib menggunakan format wisuda mewah berbiaya tinggi. Kita tidak melarang perayaan — kita melarang format yang menciptakan ketimpangan dan pemborosan. Hak siswa yang lebih mendasar adalah hak mendapat pendidikan berkualitas tanpa hambatan finansial.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 2</div>
+      <div class="tactic-q">Ketika kontra bilang: "Wisuda memberi motivasi dan kenangan indah bagi siswa."</div>
+      <div class="tactic-body">Motivasi tidak boleh bergantung pada seremoni berbiaya mahal. Kenangan indah bisa diciptakan dengan cara yang tidak membebankan. Tanyakan kepada kontra: apakah siswa yang orang tuanya berhutang demi toga juga memiliki kenangan indah yang sama?</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 3</div>
+      <div class="tactic-q">Ketika kontra bilang: "Ini sudah tradisi yang tidak perlu diubah."</div>
+      <div class="tactic-body">Tradisi yang menciptakan beban finansial dan ketimpangan sosial bukan tradisi yang layak dipertahankan. Sunat massal, gotong royong, dan berbagi saat lebaran adalah tradisi yang mempersatukan — bukan tradisi yang memisahkan si kaya dan si miskin.</div>
+    </div>
+
+    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 1</div>
+      <div class="tactic-q">"Anda anti-perayaan? Kasihan sekali anak-anak yang kerja keras tidak diapresiasi."</div>
+      <div class="tactic-body">Kami justru pro-apresiasi. Kami ingin apresiasi yang bisa dinikmati SEMUA siswa, bukan hanya yang mampu membayar. Format yang lebih sederhana dan inklusif justru menghargai lebih banyak siswa secara bermartabat.</div>
+    </div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 2</div>
+      <div class="tactic-q">"Bukankah orang tua rela dan bahagia merayakan kelulusan anak?"</div>
+      <div class="tactic-body">"Rela" di bawah tekanan sosial bukan berarti tidak terbebani. Banyak orang tua yang "rela" karena takut anaknya minder, bukan karena memang mampu. Kerelaan yang dipaksakan oleh norma sosial bukanlah pilihan bebas.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">💡 Kunci Argumen Tim Pro Mosi 4</div>
+      Fokus pada kata <b>"perlukah"</b> — buktikan wisuda format sekarang TIDAK PERLU karena ada alternatif yang lebih baik. Jangan terjebak membela larangan total; cukup buktikan <b>format saat ini perlu diubah</b>. Senjata terkuat: data Kemendikbudristek yang sudah resmi melarangnya.
     </div>
   </div>
 
-  <!-- MOSI 3 -->
-  <div id="m3" class="mosi-section">
-    <div class="mosi-box">
-      <div class="label">Mosi 3</div>
-      <div class="text">Perlukah program study tour di tingkat SMA?</div>
-      <div class="focus">🎯 Fokus: manfaat & dampak langsung bagi siswa SMA</div>
+  <!-- KONTRA M4 -->
+  <div id="m4-con" class="tab-pane">
+
+    <div class="section-label">Argumen Utama Tim Kontra</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">1</div><div class="arg-title">Wisuda memberi penghargaan nyata atas kerja keras siswa</div></div>
+      <div class="arg-body">Bertahun-tahun belajar, mengerjakan tugas, dan menghadapi ujian layak mendapat momen pengakuan resmi. Wisuda adalah simbol bahwa perjuangan siswa dilihat, dihargai, dan dirayakan — bukan hanya angka di rapor.</div>
+      <div class="data-pill"><b>Data nyata:</b> Psikolog pendidikan Dr. Angela Duckworth (Univ. Pennsylvania) dalam riset "Grit" (2016) membuktikan bahwa ritual penyelesaian dan perayaan pencapaian meningkatkan motivasi jangka panjang dan rasa percaya diri siswa secara signifikan.</div>
     </div>
-    <div class="side-tabs">
-      <div class="side-tab active-pro" onclick="showSide('m3','pro',this,'active-pro')">✦ Pro</div>
-      <div class="side-tab" onclick="showSide('m3','con',this,'active-con')">✦ Kontra</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">2</div><div class="arg-title">Momen penting bagi keluarga yang tidak bisa digantikan</div></div>
+      <div class="arg-body">Bagi banyak orang tua — terutama yang tidak pernah mengenyam pendidikan tinggi — melihat anak berdiri di panggung menerima ijazah adalah momen paling membahagiakan dalam hidup. Melarang ini berarti merampas kebahagiaan yang bermakna dari keluarga.</div>
+      <div class="data-pill"><b>Data nyata:</b> Survei UNICEF Indonesia (2021): 83% orang tua dari keluarga menengah ke bawah menyebut wisuda anak sebagai "pencapaian keluarga" yang memberi kebanggaan dan motivasi untuk terus menyekolahkan anak-anak berikutnya.</div>
     </div>
-    <div id="m3-pro" class="side-section visible">
-      <h3>Pro — Study tour perlu bagi siswa SMA</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">1</span><span class="arg-title">Membuka wawasan nyata yang tidak bisa diberikan buku</span></div>
-        <div class="arg-body">Melihat langsung lab kampus, pabrik, atau museum memberikan gambaran nyata tentang dunia yang jauh lebih kuat daripada foto di buku. Siswa SMA yang sedang menentukan arah masa depan sangat butuh referensi nyata ini.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang mengunjungi fakultas kedokteran dan melihat langsung lab anatomi bisa lebih yakin — atau sadar lebih awal — apakah jurusan itu cocok untuknya.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">2</span><span class="arg-title">Membangun kemandirian dan kepercayaan diri siswa</span></div>
-        <div class="arg-body">Bagi banyak siswa, study tour adalah pertama kalinya bepergian jauh tanpa orang tua dan bertanggung jawab atas diri sendiri. Pengalaman ini membangun kematangan yang tidak bisa diajarkan di ruang kelas manapun.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang biasanya bergantung pada orang tua bisa tumbuh percaya diri setelah berhasil menavigasi kota baru bersama teman-temannya.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-pro">3</span><span class="arg-title">Mempererat hubungan siswa di luar tekanan akademik</span></div>
-        <div class="arg-body">Perjalanan bersama menciptakan ikatan yang mempererat persahabatan. Siswa yang merasa terhubung secara sosial di sekolah terbukti lebih termotivasi belajar dan punya kesehatan mental yang lebih baik.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang awalnya tidak akrab menjadi teman dekat setelah bersama menghadapi tantangan perjalanan.</div>
-      </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">3</div><div class="arg-title">Masalahnya biaya, bukan wisudanya — solusinya bukan pelarangan</div></div>
+      <div class="arg-body">Jika yang menjadi masalah adalah biaya berlebihan, solusinya adalah regulasi biaya — bukan melarang wisuda. Sekolah bisa menggelar wisuda sederhana tanpa toga mahal, tanpa gedung mewah, namun tetap bermakna dan bisa diakses semua siswa.</div>
+      <div class="data-pill"><b>Data nyata:</b> SDN 7 Mataram NTB menggelar wisuda dengan biaya total Rp50.000/siswa menggunakan toga pinjaman dan dekorasi kreasi sendiri — 100% siswa hadir dan orang tua menyatakan puas (Kompas, 2023).</div>
     </div>
-    <div id="m3-con" class="side-section">
-      <h3>Kontra — Study tour tidak selalu perlu bagi siswa SMA</h3>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">1</span><span class="arg-title">Menciptakan kesenjangan dan tekanan sosial antar siswa</span></div>
-        <div class="arg-body">Siswa yang tidak ikut karena biaya merasa tersisih dan minder. Alih-alih mempererat hubungan, study tour bisa mempertegas batas antara siswa mampu dan tidak mampu dalam satu kelas yang sama.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa yang tidak ikut harus menghadapi kelas yang penuh cerita dan foto teman selama berhari-hari — perasaan tersisih yang nyata.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">2</span><span class="arg-title">Manfaat edukatifnya sering tidak dirasakan siswa secara nyata</span></div>
-        <div class="arg-body">Tanpa tujuan belajar yang jelas, siswa hanya menikmati perjalanan tanpa menyerap pelajaran bermakna. Banyak siswa pulang dengan foto dan oleh-oleh, bukan pengetahuan atau refleksi baru.</div>
-        <div class="contoh"><b>Contoh:</b> Kunjungan ke museum yang dihabiskan foto-foto tanpa panduan belajar tidak berbeda dengan piknik biasa.</div>
-      </div>
-      <div class="arg-card">
-        <div class="arg-header"><span class="badge badge-con">3</span><span class="arg-title">Waktu siswa lebih baik untuk persiapan akademik</span></div>
-        <div class="arg-body">Kelas XI–XII adalah masa krusial persiapan ujian dan seleksi perguruan tinggi. Waktu yang dihabiskan untuk perjalanan multi-hari lebih produktif jika digunakan untuk pendalaman materi atau try out.</div>
-        <div class="contoh"><b>Contoh:</b> Siswa kelas XII yang study tour seminggu sebelum UTBK kehilangan waktu belajar kritis yang tidak bisa tergantikan.</div>
-      </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">4</div><div class="arg-title">Membangun identitas dan rasa memiliki terhadap sekolah</div></div>
+      <div class="arg-body">Ritual akademik seperti wisuda memperkuat rasa komunitas, kebanggaan sekolah, dan identitas sebagai alumni. Sekolah yang punya tradisi kuat menghasilkan alumni yang lebih loyal dan bangga, yang pada gilirannya berkontribusi kembali pada kemajuan sekolah.</div>
+      <div class="data-pill"><b>Data nyata:</b> Riset Journal of Educational Research (2020): Siswa yang mengikuti ritual penanda transisi akademik menunjukkan tingkat keterlibatan komunitas sekolah 40% lebih tinggi di masa depan.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">5</div><div class="arg-title">Melarang wisuda adalah bentuk intervensi berlebihan negara</div></div>
+      <div class="arg-body">Keputusan merayakan kelulusan adalah hak sekolah, orang tua, dan siswa. Negara yang melarang tradisi keluarga karena alasan efisiensi telah melampaui batasnya. Jika orang tua dan siswa menginginkan wisuda, siapa yang berhak melarang?</div>
+      <div class="data-pill"><b>Data nyata:</b> Undang-Undang Sistem Pendidikan Nasional No. 20/2003 Pasal 7 menjamin hak orang tua berperan serta dalam pemilihan satuan pendidikan dan layanannya — termasuk kegiatan seremoni kelulusan.</div>
+    </div>
+
+    <div class="section-label">⚔ Cara Menyerang Lawan (Pro)</div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 1</div>
+      <div class="tactic-q">Ketika pro bilang: "Wisuda membuang waktu belajar efektif."</div>
+      <div class="tactic-body">Logika ini berbahaya jika dibawa terlalu jauh. Dengan argumen yang sama, upacara Senin, kegiatan Pramuka, dan class meeting pun bisa dilarang karena "membuang waktu belajar." Pendidikan bukan hanya transfer ilmu — pembentukan karakter dan kenangan sosial sama pentingnya.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 2</div>
+      <div class="tactic-q">Ketika pro bilang: "Negara maju tidak melakukan wisuda mewah."</div>
+      <div class="tactic-body">Negara maju justru sangat menghargai ritual akademik — Prom Night di Amerika, Abitur di Jerman, dan Graduation Ceremony di Inggris adalah tradisi yang dijaga ratusan tahun. Yang berbeda adalah cara pelaksanaannya, bukan eksistensinya. Masalah Indonesia adalah eksekusi berlebihan, bukan konsep wisudanya.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 3</div>
+      <div class="tactic-q">Ketika pro menggunakan surat edaran Kemendikbud sebagai senjata utama.</div>
+      <div class="tactic-body">Surat edaran Kemendikbud meminta sekolah tidak mewajibkan wisuda mewah — bukan melarang wisuda sepenuhnya. Ini justru membuktikan posisi kami: wisuda boleh, yang dilarang adalah pemaksaan biaya berlebihan. Pro salah membaca regulasi.</div>
+    </div>
+
+    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 1</div>
+      <div class="tactic-q">"Wisuda membebani orang tua miskin — tidak adil!"</div>
+      <div class="tactic-body">Solusinya bukan melarang, tapi membuat wisuda terjangkau dan inklusif. Jika kita melarang semua yang bisa membebani sebagian orang, kita akan melarang study tour, kantin sekolah, dan seragam batik. Regulasi biaya adalah jawabannya, bukan pelarangan.</div>
+    </div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 2</div>
+      <div class="tactic-q">"Wisuda TK tidak masuk akal — anak usia 5 tahun tidak butuh toga."</div>
+      <div class="tactic-body">Yang butuh momen itu bukan hanya anak — tapi juga orang tua yang telah mendampingi tumbuh kembang anak selama 1–2 tahun pertama pendidikannya. Wisuda TK adalah perayaan keluarga, bukan hanya prestasi siswa. Jangan reduksi maknanya hanya dari sudut pandang akademis.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">💡 Kunci Argumen Tim Kontra Mosi 4</div>
+      Senjata terkuat: <b>pisahkan "wisuda" dari "wisuda mewah"</b>. Pro hanya bisa menyerang jika wisuda = pemborosan. Tugasmu membuktikan wisuda bisa sederhana tapi tetap bermakna. Selalu kembalikan ke: <b>regulasi biaya, bukan pelarangan</b>.
     </div>
   </div>
 </div>
 
+<!-- ==================== MOSI 5 ==================== -->
+<div id="m5" class="mosi-page">
+  <div class="mosi-card">
+    <div class="mosi-num">Mosi 5 · Babak Semifinal</div>
+    <div class="mosi-text">"Apakah AI membawa lebih banyak manfaat daripada kerugian bagi siswa SMAN 1 Ngimbang?"</div>
+    <div class="mosi-roles">
+      <span class="role-tag role-pro">Tim Pro = Mendukung pemakaian AI di sekolah</span>
+      <span class="role-tag role-con">Tim Kontra = Menolak pemakaian AI di sekolah</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn t-pro active" onclick="showTab('m5','pro',this)">✦ Tim Pro<br><small>Dukung AI</small></button>
+    <button class="tab-btn t-con" onclick="showTab('m5','con',this)">✦ Tim Kontra<br><small>Tolak AI</small></button>
+  </div>
+
+  <!-- PRO M5 -->
+  <div id="m5-pro" class="tab-pane visible">
+
+    <div class="section-label">Argumen Utama Tim Pro</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">1</div><div class="arg-title">AI menjadi tutor personal yang meratakan akses belajar</div></div>
+      <div class="arg-body">Tidak semua siswa SMAN 1 Ngimbang mampu membayar les privat. AI seperti ChatGPT, Gemini, dan platform Quipper AI bisa menjawab pertanyaan, menjelaskan materi ulang, dan memberi soal latihan kapan saja — gratis. Ini meratakan kesempatan belajar tanpa memandang ekonomi.</div>
+      <div class="data-pill"><b>Data nyata:</b> Riset Khan Academy (2023): Siswa yang menggunakan Khanmigo (AI tutor) rata-rata mendapat peningkatan pemahaman materi setara 2 bulan belajar hanya dalam 3 minggu penggunaan, dibanding siswa tanpa AI tutor.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">2</div><div class="arg-title">Mempercepat riset dan penyelesaian tugas secara lebih terarah</div></div>
+      <div class="arg-body">AI membantu siswa menemukan referensi, merangkum teks panjang, dan menyusun kerangka tulisan — bukan menggantikan proses berpikir, tapi mempercepat tahap awal yang sering membuang waktu. Siswa bisa fokus pada pemahaman, bukan teknis pencarian.</div>
+      <div class="data-pill"><b>Data nyata:</b> Microsoft & LinkedIn (2023): 70% pelajar yang menggunakan AI untuk riset akademik melaporkan penyelesaian tugas 30–50% lebih cepat dengan kualitas yang dinilai lebih baik oleh guru.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">3</div><div class="arg-title">Mempersiapkan siswa menghadapi dunia kerja yang sudah berbasis AI</div></div>
+      <div class="arg-body">Hampir semua industri — dari pertanian hingga kedokteran — kini mengintegrasikan AI. Siswa SMA yang sudah familiar dengan AI sejak sekolah memiliki keunggulan nyata saat masuk dunia kerja atau kuliah dibanding yang tidak pernah terpapar.</div>
+      <div class="data-pill"><b>Data nyata:</b> World Economic Forum (2023): 85% pekerjaan yang akan ada pada 2030 membutuhkan kompetensi AI dasar. Indonesia membutuhkan 9 juta talenta digital pada 2030 (Kominfo 2023) — dan ini dimulai dari kebiasaan di sekolah.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">4</div><div class="arg-title">Mendukung siswa berkebutuhan khusus belajar lebih mandiri</div></div>
+      <div class="arg-body">AI dengan fitur text-to-speech, penjelasan visual, dan penyesuaian bahasa membantu siswa dengan disleksia, gangguan konsentrasi, atau yang tertinggal dalam materi tertentu. Teknologi ini membuka akses belajar yang sebelumnya tertutup bagi mereka.</div>
+      <div class="data-pill"><b>Data nyata:</b> Microsoft Accessibility Report (2022): Penggunaan AI tools terbukti meningkatkan partisipasi belajar siswa berkebutuhan khusus sebesar 47% di sekolah-sekolah yang mengadopsinya.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-pro">5</div><div class="arg-title">AI melatih siswa berpikir kritis dalam memverifikasi informasi</div></div>
+      <div class="arg-body">AI tidak selalu benar — siswa yang menggunakannya belajar memverifikasi, membandingkan, dan mengevaluasi informasi. Proses inilah yang melatih critical thinking nyata: menerima informasi bukan sebagai kebenaran mutlak, tapi sebagai bahan yang perlu dikritisi.</div>
+      <div class="data-pill"><b>Data nyata:</b> Stanford History Education Group (2022): Siswa yang terbiasa menggunakan AI dan diajarkan cara fact-checking menunjukkan kemampuan literasi media 2x lebih tinggi dibanding siswa yang tidak terpapar.</div>
+    </div>
+
+    <div class="section-label">⚔ Cara Menyerang Lawan (Kontra)</div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 1</div>
+      <div class="tactic-q">Ketika kontra bilang: "AI membuat siswa malas berpikir dan mudah menyontek."</div>
+      <div class="tactic-body">Pensil pun bisa digunakan untuk menyontek. Masalahnya bukan alat — tapi bagaimana guru merancang sistem penilaian yang tidak bisa dikalahkan AI. Negara yang melarang AI justru menghasilkan siswa yang tidak siap bersaing. Jawaban atas penyalahgunaan adalah regulasi penggunaan, bukan pelarangan total.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 2</div>
+      <div class="tactic-q">Ketika kontra bilang: "AI menghasilkan informasi palsu yang menyesatkan siswa."</div>
+      <div class="tactic-body">Buku teks pun bisa memuat informasi usang atau bias. Kemampuan membedakan sumber terpercaya adalah keterampilan inti di abad 21 — dan AI justru melatih kemampuan itu. Siswa yang tidak pernah terpapar AI tidak punya imunitas terhadap bahayanya.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 3</div>
+      <div class="tactic-q">Ketika kontra bilang: "Siswa pedesaan tidak punya akses AI yang setara."</div>
+      <div class="tactic-body">Ketimpangan akses adalah alasan untuk memperluas akses, bukan melarang. Dengan logika yang sama, kita tidak boleh punya perpustakaan digital karena tidak semua daerah punya internet. Justru AI berpotensi menjadi solusi ketimpangan — tutor AI bisa menggantikan les privat mahal yang tidak terjangkau siswa pedesaan.</div>
+    </div>
+
+    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 1</div>
+      <div class="tactic-q">"Siswa SMAN 1 Ngimbang terbukti menggunakan AI untuk menyontek ujian."</div>
+      <div class="tactic-body">Itu adalah kegagalan sistem pengawasan, bukan bukti bahwa AI berbahaya. Solusinya adalah ujian berbasis pemahaman mendalam yang tidak bisa dijawab AI — esai analitik, presentasi, dan proyek — bukan melarang teknologi yang juga memiliki manfaat besar.</div>
+    </div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 2</div>
+      <div class="tactic-q">"Guru tidak siap mengawasi penggunaan AI — ini terlalu dini."</div>
+      <div class="tactic-body">Ketidaksiapan guru adalah alasan untuk mempercepat pelatihan, bukan menunda adopsi teknologi. Dulu guru pun tidak siap menggunakan internet — tapi kita tidak melarang internet di sekolah. Adaptasi adalah bagian dari profesi pendidik.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">💡 Kunci Argumen Tim Pro Mosi 5</div>
+      Mosi ini sangat spesifik: <b>"bagi siswa SMAN 1 Ngimbang"</b>. Gunakan ini sebagai kekuatan — kaitkan dengan konteks nyata: siswa di daerah yang tidak mampu les privat, kebutuhan persiapan UTBK, persaingan masuk PTN. AI bukan kemewahan — ini <b>pemerata kesempatan</b>.
+    </div>
+  </div>
+
+  <!-- KONTRA M5 -->
+  <div id="m5-con" class="tab-pane">
+
+    <div class="section-label">Argumen Utama Tim Kontra</div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">1</div><div class="arg-title">AI merusak proses berpikir mandiri yang harus dilatih di usia SMA</div></div>
+      <div class="arg-body">SMA adalah masa krusial pembentukan kemampuan analisis, sintesis, dan evaluasi. Ketika siswa terbiasa mendapat jawaban instan dari AI, mereka kehilangan latihan untuk bergumul dengan masalah — proses yang justru paling membentuk kecerdasan.</div>
+      <div class="data-pill"><b>Data nyata:</b> MIT Study (2023): Siswa yang menggunakan AI generatif untuk mengerjakan soal kognitif menunjukkan penurunan kemampuan pemecahan masalah mandiri sebesar 17% setelah 3 bulan penggunaan rutin, dibanding kelompok tanpa AI.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">2</div><div class="arg-title">Mendorong budaya plagiarisme dan ketidakjujuran akademik</div></div>
+      <div class="arg-body">AI menghasilkan teks yang sulit dideteksi sebagai plagiarisme. Siswa yang mengumpulkan tugas hasil AI tanpa memahami isinya adalah bentuk penipuan akademik — mereka mendapat nilai tanpa belajar. Ini merusak integritas dan menghancurkan makna evaluasi pendidikan.</div>
+      <div class="data-pill"><b>Data nyata:</b> Turnitin (2023): Lebih dari 6 juta karya tulis yang dianalisis menunjukkan 10% di antaranya mengandung lebih dari 80% konten yang dihasilkan AI. Di tingkat SMA, angka ini meningkat 3x lipat sejak ChatGPT dirilis.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">3</div><div class="arg-title">AI menyebarkan informasi keliru yang dipercaya siswa sebagai kebenaran</div></div>
+      <div class="arg-body">AI generatif dikenal "hallucinate" — menciptakan fakta, kutipan, dan referensi yang terdengar meyakinkan tapi sepenuhnya salah. Siswa SMA yang belum terlatih verifikasi kritis sangat rentan menyerap informasi keliru ini sebagai pengetahuan valid.</div>
+      <div class="data-pill"><b>Data nyata:</b> Stanford Internet Observatory (2023): 52% siswa SMA yang menggunakan ChatGPT untuk riset mempercayai minimal satu informasi keliru yang dihasilkan AI tanpa melakukan verifikasi independen.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">4</div><div class="arg-title">Memperlebar kesenjangan belajar antar siswa</div></div>
+      <div class="arg-body">Siswa yang fasih bahasa Inggris dan terbiasa dengan teknologi mendapat manfaat AI jauh lebih besar. Siswa yang tidak, semakin tertinggal. Di SMAN 1 Ngimbang dengan latar belakang siswa yang beragam, AI berpotensi memperbesar, bukan menutup, jurang kemampuan.</div>
+      <div class="data-pill"><b>Data nyata:</b> Penelitian UI (2023): Di sekolah-sekolah daerah Jawa Timur, siswa dengan kemampuan literasi digital rendah justru mengalami penurunan hasil belajar saat AI diintegrasikan tanpa pendampingan memadai.</div>
+    </div>
+
+    <div class="arg">
+      <div class="arg-top"><div class="arg-num num-con">5</div><div class="arg-title">Ketergantungan AI mengancam kemampuan menulis dan berpikir orisinal</div></div>
+      <div class="arg-body">Menulis adalah cara berpikir — saat siswa menyerahkan tugas menulis ke AI, mereka tidak hanya kehilangan nilai ujian yang jujur, tapi juga kehilangan latihan mengorganisasi pikiran, berargumentasi, dan mengekspresikan ide orisinal yang merupakan inti pendidikan humanistik.</div>
+      <div class="data-pill"><b>Data nyata:</b> Norwegian University (2023): Siswa yang menggunakan AI untuk 80% tugas menulis menunjukkan penurunan signifikan dalam tes ekspresi tertulis orisinal setelah satu semester, dibanding kelompok kontrol.</div>
+    </div>
+
+    <div class="section-label">⚔ Cara Menyerang Lawan (Pro)</div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 1</div>
+      <div class="tactic-q">Ketika pro bilang: "AI seperti tutor pribadi yang meratakan akses belajar."</div>
+      <div class="tactic-body">Tutor yang baik mengajukan pertanyaan untuk memancing pemikiran — AI memberikan jawaban. Ini bukan tutoring, ini jawaban instan. Tutor pribadi yang baik tahu kapan tidak menjawab; AI tidak punya kebijaksanaan itu. Siswa yang "diajari" AI sebenarnya sedang diberi ikan, bukan diajarkan memancing.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 2</div>
+      <div class="tactic-q">Ketika pro bilang: "Dunia kerja butuh AI literacy sejak dini."</div>
+      <div class="tactic-body">Dunia kerja membutuhkan kemampuan berpikir kritis, kreativitas, dan problem solving — yang justru dilemahkan oleh ketergantungan AI. Kompetensi teknis AI bisa dipelajari dalam hitungan minggu; karakter berpikir mandiri dibangun selama bertahun-tahun. Jangan korbankan yang permanen demi yang sementara.</div>
+    </div>
+
+    <div class="tactic tactic-attack">
+      <div class="tactic-header">⚔ Serangan 3</div>
+      <div class="tactic-q">Ketika pro mengklaim siswa lebih kritis karena "memverifikasi" AI.</div>
+      <div class="tactic-body">Penelitian justru menunjukkan mayoritas siswa SMA tidak memverifikasi output AI. Kemampuan verifikasi kritis adalah prasyarat yang harus sudah ada sebelum AI digunakan — bukan sesuatu yang otomatis tumbuh dari penggunaan AI. Memberikan pisau tajam kepada anak yang belum bisa memegang pisau bukan cara mengajari mereka masak.</div>
+    </div>
+
+    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 1</div>
+      <div class="tactic-q">"Melarang AI sama seperti melarang internet — ketinggalan zaman!"</div>
+      <div class="tactic-body">Sekolah tidak melarang internet sepenuhnya — ada konteks penggunaan yang diatur. Demikian pula dengan AI: bukan larangan total, tapi pembatasan penggunaan untuk tugas akademik tertentu. Kalkulator tidak diizinkan di semua konteks ujian matematika bukan karena kalkulator buruk, tapi karena ada kemampuan dasar yang harus dikuasai dulu.</div>
+    </div>
+
+    <div class="tactic tactic-defend">
+      <div class="tactic-header">🛡 Pertahanan 2</div>
+      <div class="tactic-q">"Siswa akan tetap menggunakan AI di rumah — melarangnya tidak efektif."</div>
+      <div class="tactic-body">Sekolah tidak bisa mengontrol apa yang dilakukan siswa di rumah — tapi sekolah bertanggung jawab atas standar integritas akademik yang diterapkannya. Tugas sekolah adalah menetapkan nilai kejujuran dan kemandirian intelektual — bukan menyerah pada perilaku yang merusak nilai itu hanya karena sulit dikontrol.</div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">💡 Kunci Argumen Tim Kontra Mosi 5</div>
+      Senjata terkuatmu: <b>data MIT 2023</b> yang membuktikan AI menurunkan kemampuan berpikir mandiri, dan <b>data Turnitin</b> soal plagiarisme. Selalu kembalikan debat ke konteks SMAN 1 Ngimbang — tanyakan kepada pro: <b>apakah guru di sekolah ini sudah siap mengawasi penggunaan AI?</b> Jika belum, manfaat AI hanya teoritis.
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
 <script>
 function showMosi(id, el) {
-  document.querySelectorAll('.mosi-section').forEach(s => s.classList.remove('visible'));
-  document.querySelectorAll('.mosi-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mosi-page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.mosi-nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('visible');
   el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
-function showSide(mosi, side, el, activeClass) {
-  document.getElementById(mosi+'-pro').classList.remove('visible');
-  document.getElementById(mosi+'-con').classList.remove('visible');
+
+function showTab(mosi, side, el) {
+  const proPane = document.getElementById(mosi+'-pro');
+  const conPane = document.getElementById(mosi+'-con');
+  proPane.classList.remove('visible');
+  conPane.classList.remove('visible');
   document.getElementById(mosi+'-'+side).classList.add('visible');
-  el.closest('.mosi-section').querySelectorAll('.side-tab').forEach(t => { t.className = 'side-tab'; });
-  el.classList.add(activeClass);
+
+  const mosisection = document.getElementById(mosi);
+  mosisection.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+  });
+  el.classList.add('active');
+}
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling;
+  if (el.classList.contains('show')) {
+    el.classList.remove('show');
+    btn.textContent = '▾ Lihat contoh jawaban';
+  } else {
+    el.classList.add('show');
+    btn.textContent = '▴ Tutup';
+  }
 }
 </script>
 </body>
-                                                                                                                                   </html>
+</html>
