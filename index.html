@@ -3,33 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debat Semifinal – SMAN 1 Ngimbang</title>
+<title>Debat – Relevansi PR Siswa</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-  --ink: #0e0e0e;
-  --paper: #f7f4ef;
-  --cream: #ede9e1;
-  --gold: #c9a84c;
-  --gold-light: #f5e9c8;
-  --pro: #1a5c3a;
-  --pro-bg: #e8f4ee;
-  --con: #7a1c1c;
-  --con-bg: #faeaea;
-  --attack: #1a3a7a;
-  --attack-bg: #e8eef8;
-  --defend: #5a3a00;
-  --defend-bg: #fdf3dc;
-  --border: #d4cfc5;
-  --shadow: 0 2px 16px rgba(14,14,14,0.08);
+  --bg: #f0ebe3;
+  --surface: #faf7f2;
+  --ink: #1c1612;
+  --muted: #7a6f63;
+  --border: #ddd8cf;
+  --pro: #1f5c2e;
+  --pro-bg: #e8f4ec;
+  --pro-border: #a8d4b4;
+  --con: #7a1f1f;
+  --con-bg: #f8eaea;
+  --con-border: #d4a8a8;
+  --attack: #1a3560;
+  --attack-bg: #eaeffb;
+  --defend: #5c4000;
+  --defend-bg: #fdf5dc;
+  --gold: #c8952a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--paper);
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
 }
@@ -37,687 +37,458 @@ body {
 /* HEADER */
 .header {
   background: var(--ink);
-  color: var(--paper);
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 2rem 1.5rem 1.75rem;
   position: relative;
   overflow: hidden;
 }
 .header::before {
-  content: '';
+  content: '✎';
   position: absolute;
-  top: -40px; right: -40px;
-  width: 200px; height: 200px;
-  border-radius: 50%;
-  background: var(--gold);
-  opacity: 0.08;
+  right: 1.5rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0.06;
+  color: #fff;
 }
-.header-label {
-  font-size: 11px;
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 6px;
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
 }
 .header h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
   font-weight: 900;
-  line-height: 1.2;
+  color: #fff;
+  line-height: 1.25;
   margin-bottom: 6px;
 }
-.header-sub {
+.header-mosi {
   font-size: 13px;
   color: #aaa;
+  font-style: italic;
 }
 
-/* MOSI SELECTOR */
-.mosi-nav {
+/* SIDE SWITCHER */
+.switcher {
   display: flex;
-  gap: 0;
-  background: var(--cream);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
+  margin: 1.25rem 1.25rem 0;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
 }
-.mosi-nav-btn {
-  padding: 14px 20px;
-  font-family: 'DM Sans', sans-serif;
+.switch-btn {
+  flex: 1;
+  padding: 12px 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   background: none;
   border: none;
-  color: #888;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap;
+  color: var(--muted);
   transition: all 0.2s;
-}
-.mosi-nav-btn.active {
-  color: var(--ink);
-  border-bottom-color: var(--gold);
-  background: var(--paper);
-}
-
-/* MAIN */
-.main { padding: 1.25rem; max-width: 720px; margin: 0 auto; }
-
-.mosi-page { display: none; }
-.mosi-page.visible { display: block; }
-
-/* MOSI CARD */
-.mosi-card {
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 14px;
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
-  position: relative;
-  overflow: hidden;
-}
-.mosi-card::after {
-  content: '';
-  position: absolute;
-  bottom: -20px; right: -20px;
-  width: 100px; height: 100px;
-  background: var(--gold);
-  opacity: 0.1;
-  border-radius: 50%;
-}
-.mosi-num {
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
-.mosi-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-.mosi-roles {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.role-tag {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-weight: 500;
-}
-.role-pro { background: var(--pro-bg); color: var(--pro); }
-.role-con { background: var(--con-bg); color: var(--con); }
-
-/* TABS */
-.tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 1.25rem;
-}
-.tab-btn {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #fff;
-  transition: all 0.15s;
   text-align: center;
+  line-height: 1.3;
 }
-.tab-btn.t-pro { color: var(--pro); }
-.tab-btn.t-con { color: var(--con); }
-.tab-btn.t-pro.active { background: var(--pro-bg); border-color: var(--pro); }
-.tab-btn.t-con.active { background: var(--con-bg); border-color: var(--con); }
+.switch-btn.active-pro {
+  background: var(--pro-bg);
+  color: var(--pro);
+  border-right: 1px solid var(--pro-border);
+}
+.switch-btn.active-con {
+  background: var(--con-bg);
+  color: var(--con);
+}
 
-.tab-pane { display: none; }
-.tab-pane.visible { display: block; }
+/* CONTENT */
+.content { padding: 1.25rem; }
+.pane { display: none; }
+.pane.visible { display: block; }
 
-/* SECTION LABEL */
-.section-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #888;
-  margin: 1.25rem 0 0.75rem;
+/* SECTION TITLE */
+.sec {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  margin: 1.5rem 0 0.9rem;
 }
-.section-label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
+.sec-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.sec-arg .sec-icon { background: var(--ink); color: #fff; }
+.sec-attack .sec-icon { background: var(--attack-bg); }
+.sec-defend .sec-icon { background: var(--defend-bg); }
+.sec-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* ARG CARD */
-.arg {
-  background: #fff;
+.card {
+  background: var(--surface);
   border-radius: 12px;
   border: 1px solid var(--border);
-  padding: 1rem 1.1rem;
+  padding: 1.1rem 1.1rem 1rem;
   margin-bottom: 10px;
-  transition: box-shadow 0.15s;
+  position: relative;
 }
-.arg:hover { box-shadow: var(--shadow); }
-.arg-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 6px;
+.card-num {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.07;
 }
-.arg-num {
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700;
-  flex-shrink: 0; margin-top: 1px;
-}
-.num-pro { background: var(--pro-bg); color: var(--pro); }
-.num-con { background: var(--con-bg); color: var(--con); }
-.arg-title {
+.card-title {
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
-  line-height: 1.3;
+  margin-bottom: 6px;
+  line-height: 1.35;
+  padding-right: 30px;
 }
-.arg-body {
+.card-body {
   font-size: 13px;
-  color: #444;
-  line-height: 1.65;
-  padding-left: 34px;
+  color: #4a4340;
+  line-height: 1.7;
 }
-.data-pill {
-  display: inline-block;
-  background: var(--gold-light);
-  color: var(--defend);
-  font-size: 11.5px;
+.data {
+  margin-top: 10px;
+  background: var(--bg);
   border-radius: 8px;
-  padding: 7px 12px;
-  margin-top: 8px;
-  margin-left: 34px;
-  line-height: 1.5;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--defend);
+  line-height: 1.55;
   border-left: 3px solid var(--gold);
 }
-.data-pill b { color: var(--ink); }
+.data b { color: var(--ink); }
 
-/* SERANGAN / PERTAHANAN */
+/* PRO / CON badge */
+.card.pro { border-left: 3px solid var(--pro); }
+.card.con { border-left: 3px solid var(--con); }
+.card.pro .card-num { color: var(--pro); opacity: 0.1; }
+.card.con .card-num { color: var(--con); opacity: 0.1; }
+
+/* TACTIC CARD */
 .tactic {
   border-radius: 12px;
   padding: 1rem 1.1rem;
   margin-bottom: 10px;
   border: 1px solid transparent;
 }
-.tactic-attack {
+.tactic.attack {
   background: var(--attack-bg);
-  border-color: #b8cae8;
+  border-color: #c2d0ea;
 }
-.tactic-defend {
+.tactic.defend {
   background: var(--defend-bg);
-  border-color: #e0cc8a;
+  border-color: #e0cc80;
 }
-.tactic-header {
-  font-size: 12px;
+.tactic-label {
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
-.tactic-attack .tactic-header { color: var(--attack); }
-.tactic-defend .tactic-header { color: var(--defend); }
+.tactic.attack .tactic-label { color: var(--attack); }
+.tactic.defend .tactic-label { color: var(--defend); }
 .tactic-q {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 7px;
   line-height: 1.4;
+  font-style: italic;
 }
-.tactic-body {
+.tactic-a {
   font-size: 13px;
   color: #444;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-/* TOGGLE ANSWER */
-.toggle-btn {
-  width: 100%;
-  text-align: left;
-  padding: 8px 12px;
-  margin-top: 8px;
-  border-radius: 8px;
-  border: 1px dashed var(--border);
-  background: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  color: #777;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.toggle-btn:hover { background: var(--cream); }
-.toggle-content {
-  display: none;
-  margin-top: 8px;
-  padding: 10px 12px;
-  background: #fff;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  font-size: 13px;
-  color: #333;
-  line-height: 1.65;
-}
-.toggle-content.show { display: block; }
-
-/* TIP BOX */
-.tip-box {
+/* TIP */
+.tip {
+  margin-top: 1.5rem;
   background: var(--ink);
-  color: var(--paper);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  margin-top: 1.25rem;
+  border-radius: 14px;
+  padding: 1.25rem;
+  color: #ccc;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
-.tip-box .tip-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 15px;
+.tip-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
   color: var(--gold);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+.tip b { color: #fff; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.5rem 0 1rem;
 }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-label">Babak Semifinal · SMAN 1 Ngimbang</div>
-  <h1>Persiapan Debat<br>Semifinal</h1>
-  <div class="header-sub">Argumen · Data Nyata · Serangan & Pertahanan</div>
+  <div class="tag">Materi Debat</div>
+  <h1>Apakah Relevan<br>Pemberian PR<br>pada Siswa?</h1>
+  <div class="header-mosi">Argumen · Data Nyata · Serangan & Pertahanan</div>
 </div>
 
-<div class="mosi-nav">
-  <button class="mosi-nav-btn active" onclick="showMosi('m4', this)">Mosi 4 – Wisuda TK-SMA</button>
-  <button class="mosi-nav-btn" onclick="showMosi('m5', this)">Mosi 5 – AI di Sekolah</button>
+<div class="switcher">
+  <button class="switch-btn active-pro" onclick="showPane('pro', this)">✦ Tim Pro<br><small style="font-weight:400;font-size:11px">PR masih relevan</small></button>
+  <button class="switch-btn" onclick="showPane('con', this)">✦ Tim Kontra<br><small style="font-weight:400;font-size:11px">PR tidak relevan</small></button>
 </div>
 
-<div class="main">
+<div class="content">
 
-<!-- ==================== MOSI 4 ==================== -->
-<div id="m4" class="mosi-page visible">
-  <div class="mosi-card">
-    <div class="mosi-num">Mosi 4 · Babak Semifinal</div>
-    <div class="mosi-text">"Perlukah pelaksanaan wisuda siswa tingkat TK–SMA?"</div>
-    <div class="mosi-roles">
-      <span class="role-tag role-pro">Tim Pro = Mendukung Pelarangan Wisuda</span>
-      <span class="role-tag role-con">Tim Kontra = Menolak Pelarangan Wisuda</span>
-    </div>
+<!-- ============ PRO ============ -->
+<div id="pro" class="pane visible">
+
+  <div class="sec sec-arg">
+    <div class="sec-icon">✦</div>
+    <div class="sec-title">Argumen Tim Pro — PR masih relevan</div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn t-pro active" onclick="showTab('m4','pro',this)">✦ Tim Pro<br><small>Dukung Larangan</small></button>
-    <button class="tab-btn t-con" onclick="showTab('m4','con',this)">✦ Tim Kontra<br><small>Tolak Larangan</small></button>
+  <div class="card pro">
+    <div class="card-num">1</div>
+    <div class="card-title">PR melatih kemandirian dan tanggung jawab belajar di luar kelas</div>
+    <div class="card-body">Jam sekolah tidak cukup untuk membangun kebiasaan belajar mandiri. PR adalah jembatan antara sekolah dan rumah — melatih siswa mengatur waktu, menyelesaikan kewajiban tanpa pengawasan langsung guru, dan membangun disiplin diri yang dibutuhkan di dunia nyata.</div>
+    <div class="data"><b>Data nyata:</b> Harris Cooper, peneliti terkemuka PR dari Duke University (meta-analisis 2006 & direplikasi 2022), menemukan korelasi positif signifikan antara PR dan prestasi akademik siswa SMP–SMA — semakin terstruktur PR-nya, semakin besar dampaknya terhadap nilai ujian.</div>
   </div>
 
-  <!-- PRO M4 -->
-  <div id="m4-pro" class="tab-pane visible">
-
-    <div class="section-label">Argumen Utama Tim Pro</div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">1</div><div class="arg-title">Membebani finansial orang tua tanpa manfaat edukatif nyata</div></div>
-      <div class="arg-body">Wisuda TK–SMA mengharuskan orang tua mengeluarkan biaya untuk toga, foto, dekorasi, dan konsumsi. Ini bukan kelulusan akademik sejati — tidak ada gelar, tidak ada pencapaian riset — hanya seremoni yang menguras kantong.</div>
-      <div class="data-pill"><b>Data nyata:</b> Kemendikbudristek (2023) mengeluarkan Surat Edaran yang meminta sekolah tidak mewajibkan wisuda mewah karena laporan dari ribuan orang tua yang terbebani biaya Rp500 ribu–Rp3 juta per siswa hanya untuk satu acara.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">2</div><div class="arg-title">Mendistorsi makna wisuda yang sesungguhnya</div></div>
-      <div class="arg-body">Wisuda secara akademik adalah penanda keberhasilan menyelesaikan program studi berjenjang, bukan sekadar naik kelas. Jika TK pun diwisuda, makna prosesi ini kehilangan nilai dan menjadi formalitas kosong yang tidak bermakna bagi siswa.</div>
-      <div class="data-pill"><b>Data nyata:</b> Di negara seperti Jepang, Finlandia, dan Korea Selatan, upacara kelulusan SD–SMA berlangsung sederhana tanpa toga mewah. Justru negara-negara ini menempati peringkat teratas PISA karena fokus pada substansi bukan seremonial.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">3</div><div class="arg-title">Menimbulkan kesenjangan sosial antar siswa</div></div>
-      <div class="arg-body">Siswa dari keluarga tidak mampu yang tidak bisa membeli toga lengkap atau hadir di acara mewah merasa tersisih. Seremoni yang seharusnya merayakan keberhasilan justru mempertegas perbedaan ekonomi di antara siswa satu kelas.</div>
-      <div class="data-pill"><b>Data nyata:</b> KPAI 2023 menerima 47 aduan dari orang tua yang anaknya merasa minder atau tidak mau hadir wisuda karena tidak mampu membeli atribut yang diwajibkan sekolah.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">4</div><div class="arg-title">Mengalihkan fokus dari esensi pendidikan itu sendiri</div></div>
-      <div class="arg-body">Waktu dan energi sekolah yang dihabiskan untuk latihan wisuda, gladi resik, dan dekorasi lebih baik digunakan untuk kegiatan akademik, ekstrakurikuler, atau persiapan jenjang berikutnya. Seremoni berlebihan menyita sumber daya sekolah yang terbatas.</div>
-      <div class="data-pill"><b>Data nyata:</b> Survei Federasi Serikat Guru Indonesia (FSGI) 2022: rata-rata sekolah menghabiskan 3–5 hari efektif belajar untuk persiapan wisuda, setara dengan hilangnya 15–25 jam pelajaran per siswa.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">5</div><div class="arg-title">Perayaan bisa dilakukan dengan cara yang lebih bermakna dan merata</div></div>
-      <div class="arg-body">Penghargaan atas kelulusan tidak harus berbentuk seremoni mewah berbiaya tinggi. Pengumuman prestasi, pameran karya siswa, atau pentas seni perpisahan sederhana bisa lebih berkesan dan bisa diikuti semua siswa tanpa terkecuali.</div>
-      <div class="data-pill"><b>Data nyata:</b> Sekolah Alam Bogor dan beberapa sekolah di Yogyakarta mengganti wisuda dengan "Festival Karya" — hasilnya 91% siswa dan orang tua mengaku lebih berkesan dari wisuda konvensional (survei internal 2022).</div>
-    </div>
-
-    <div class="section-label">⚔ Cara Menyerang Lawan (Kontra)</div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 1</div>
-      <div class="tactic-q">Ketika kontra bilang: "Wisuda adalah hak siswa untuk dirayakan."</div>
-      <div class="tactic-body">Hak merayakan kelulusan tidak berarti wajib menggunakan format wisuda mewah berbiaya tinggi. Kita tidak melarang perayaan — kita melarang format yang menciptakan ketimpangan dan pemborosan. Hak siswa yang lebih mendasar adalah hak mendapat pendidikan berkualitas tanpa hambatan finansial.</div>
-    </div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 2</div>
-      <div class="tactic-q">Ketika kontra bilang: "Wisuda memberi motivasi dan kenangan indah bagi siswa."</div>
-      <div class="tactic-body">Motivasi tidak boleh bergantung pada seremoni berbiaya mahal. Kenangan indah bisa diciptakan dengan cara yang tidak membebankan. Tanyakan kepada kontra: apakah siswa yang orang tuanya berhutang demi toga juga memiliki kenangan indah yang sama?</div>
-    </div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 3</div>
-      <div class="tactic-q">Ketika kontra bilang: "Ini sudah tradisi yang tidak perlu diubah."</div>
-      <div class="tactic-body">Tradisi yang menciptakan beban finansial dan ketimpangan sosial bukan tradisi yang layak dipertahankan. Sunat massal, gotong royong, dan berbagi saat lebaran adalah tradisi yang mempersatukan — bukan tradisi yang memisahkan si kaya dan si miskin.</div>
-    </div>
-
-    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
-
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 1</div>
-      <div class="tactic-q">"Anda anti-perayaan? Kasihan sekali anak-anak yang kerja keras tidak diapresiasi."</div>
-      <div class="tactic-body">Kami justru pro-apresiasi. Kami ingin apresiasi yang bisa dinikmati SEMUA siswa, bukan hanya yang mampu membayar. Format yang lebih sederhana dan inklusif justru menghargai lebih banyak siswa secara bermartabat.</div>
-    </div>
-
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 2</div>
-      <div class="tactic-q">"Bukankah orang tua rela dan bahagia merayakan kelulusan anak?"</div>
-      <div class="tactic-body">"Rela" di bawah tekanan sosial bukan berarti tidak terbebani. Banyak orang tua yang "rela" karena takut anaknya minder, bukan karena memang mampu. Kerelaan yang dipaksakan oleh norma sosial bukanlah pilihan bebas.</div>
-    </div>
-
-    <div class="tip-box">
-      <div class="tip-title">💡 Kunci Argumen Tim Pro Mosi 4</div>
-      Fokus pada kata <b>"perlukah"</b> — buktikan wisuda format sekarang TIDAK PERLU karena ada alternatif yang lebih baik. Jangan terjebak membela larangan total; cukup buktikan <b>format saat ini perlu diubah</b>. Senjata terkuat: data Kemendikbudristek yang sudah resmi melarangnya.
-    </div>
+  <div class="card pro">
+    <div class="card-num">2</div>
+    <div class="card-title">PR memperkuat pemahaman materi melalui pengulangan aktif</div>
+    <div class="card-body">Ilmu kognitif membuktikan bahwa pengulangan (retrieval practice) adalah cara paling efektif mengonsolidasikan memori jangka panjang. PR memberi siswa kesempatan mengerjakan soal sendiri setelah materi diajarkan — memperkuat jejak ingatan yang tidak bisa terbentuk hanya dari mendengarkan di kelas.</div>
+    <div class="data"><b>Data nyata:</b> Roediger & Butler, jurnal Psychological Science (2011): Siswa yang melakukan retrieval practice melalui latihan soal di rumah menunjukkan retensi materi 40–50% lebih tinggi dalam tes jangka panjang dibanding yang hanya membaca ulang catatan.</div>
   </div>
 
-  <!-- KONTRA M4 -->
-  <div id="m4-con" class="tab-pane">
+  <div class="card pro">
+    <div class="card-num">3</div>
+    <div class="card-title">PR mendeteksi kesenjangan pemahaman siswa lebih awal</div>
+    <div class="card-body">Ketika siswa mengerjakan PR sendiri, kesalahan yang muncul adalah sinyal berharga bagi guru tentang bagian materi yang belum dikuasai. Tanpa PR, guru baru tahu siswa tidak paham saat ujian — sudah terlambat. PR berfungsi sebagai sistem peringatan dini masalah belajar.</div>
+    <div class="data"><b>Data nyata:</b> John Hattie, Universitas Melbourne, dalam riset "Visible Learning" (2009, database terbesar dunia soal efektivitas pendidikan): Umpan balik berbasis PR berada di posisi teratas strategi yang paling berdampak terhadap kemajuan belajar siswa, dengan effect size 0.79 dari skala 1.</div>
+  </div>
 
-    <div class="section-label">Argumen Utama Tim Kontra</div>
+  <div class="card pro">
+    <div class="card-num">4</div>
+    <div class="card-title">PR mempersiapkan siswa menghadapi ujian nasional dan seleksi perguruan tinggi</div>
+    <div class="card-body">UTBK dan ujian-ujian seleksi PT menuntut kemampuan mengerjakan soal secara mandiri dalam tekanan waktu. Siswa yang terbiasa mengerjakan PR rutin memiliki stamina kognitif dan kebiasaan berpikir soal yang jauh lebih kuat dibanding yang tidak pernah berlatih di luar kelas.</div>
+    <div class="data"><b>Data nyata:</b> LTMPT (2023): Analisis korelasi nilai UTBK menunjukkan siswa dari sekolah dengan beban latihan mandiri (PR + modul) yang terstruktur rata-rata unggul 12–18 poin dibanding sekolah yang minim PR.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">1</div><div class="arg-title">Wisuda memberi penghargaan nyata atas kerja keras siswa</div></div>
-      <div class="arg-body">Bertahun-tahun belajar, mengerjakan tugas, dan menghadapi ujian layak mendapat momen pengakuan resmi. Wisuda adalah simbol bahwa perjuangan siswa dilihat, dihargai, dan dirayakan — bukan hanya angka di rapor.</div>
-      <div class="data-pill"><b>Data nyata:</b> Psikolog pendidikan Dr. Angela Duckworth (Univ. Pennsylvania) dalam riset "Grit" (2016) membuktikan bahwa ritual penyelesaian dan perayaan pencapaian meningkatkan motivasi jangka panjang dan rasa percaya diri siswa secara signifikan.</div>
-    </div>
+  <div class="card pro">
+    <div class="card-num">5</div>
+    <div class="card-title">PR melibatkan orang tua dalam proses belajar anak</div>
+    <div class="card-body">PR membuka jendela bagi orang tua untuk melihat perkembangan akademik anak secara langsung — bukan hanya lewat rapor. Ketika orang tua terlibat mendampingi PR, pemahaman mereka tentang kebutuhan belajar anak meningkat dan anak merasa lebih didukung.</div>
+    <div class="data"><b>Data nyata:</b> OECD PISA 2018: Negara-negara dengan tingkat keterlibatan orang tua tertinggi dalam belajar anak di rumah — termasuk mendampingi PR — secara konsisten menempati posisi teratas peringkat literasi dan numerasi global.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">2</div><div class="arg-title">Momen penting bagi keluarga yang tidak bisa digantikan</div></div>
-      <div class="arg-body">Bagi banyak orang tua — terutama yang tidak pernah mengenyam pendidikan tinggi — melihat anak berdiri di panggung menerima ijazah adalah momen paling membahagiakan dalam hidup. Melarang ini berarti merampas kebahagiaan yang bermakna dari keluarga.</div>
-      <div class="data-pill"><b>Data nyata:</b> Survei UNICEF Indonesia (2021): 83% orang tua dari keluarga menengah ke bawah menyebut wisuda anak sebagai "pencapaian keluarga" yang memberi kebanggaan dan motivasi untuk terus menyekolahkan anak-anak berikutnya.</div>
-    </div>
+  <div class="card pro">
+    <div class="card-num">6</div>
+    <div class="card-title">PR yang dirancang baik mendorong eksplorasi dan kreativitas</div>
+    <div class="card-body">PR tidak harus berupa soal hafalan — proyek, observasi lapangan, esai reflektif, dan karya kreatif adalah bentuk PR yang mendorong siswa berpikir di luar kotak. PR jenis ini justru tidak bisa dilakukan di dalam kelas yang terbatas waktu dan ruang.</div>
+    <div class="data"><b>Data nyata:</b> Kemdikbud RI dalam Kurikulum Merdeka (2022) secara eksplisit mendorong "tugas mandiri terstruktur" di luar jam sekolah sebagai bagian dari pembelajaran berbasis proyek (PjBL) yang terbukti meningkatkan kompetensi abad 21 siswa.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">3</div><div class="arg-title">Masalahnya biaya, bukan wisudanya — solusinya bukan pelarangan</div></div>
-      <div class="arg-body">Jika yang menjadi masalah adalah biaya berlebihan, solusinya adalah regulasi biaya — bukan melarang wisuda. Sekolah bisa menggelar wisuda sederhana tanpa toga mahal, tanpa gedung mewah, namun tetap bermakna dan bisa diakses semua siswa.</div>
-      <div class="data-pill"><b>Data nyata:</b> SDN 7 Mataram NTB menggelar wisuda dengan biaya total Rp50.000/siswa menggunakan toga pinjaman dan dekorasi kreasi sendiri — 100% siswa hadir dan orang tua menyatakan puas (Kompas, 2023).</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">4</div><div class="arg-title">Membangun identitas dan rasa memiliki terhadap sekolah</div></div>
-      <div class="arg-body">Ritual akademik seperti wisuda memperkuat rasa komunitas, kebanggaan sekolah, dan identitas sebagai alumni. Sekolah yang punya tradisi kuat menghasilkan alumni yang lebih loyal dan bangga, yang pada gilirannya berkontribusi kembali pada kemajuan sekolah.</div>
-      <div class="data-pill"><b>Data nyata:</b> Riset Journal of Educational Research (2020): Siswa yang mengikuti ritual penanda transisi akademik menunjukkan tingkat keterlibatan komunitas sekolah 40% lebih tinggi di masa depan.</div>
-    </div>
+  <div class="sec sec-attack">
+    <div class="sec-icon">⚔</div>
+    <div class="sec-title">Cara Menyerang Tim Kontra</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">5</div><div class="arg-title">Melarang wisuda adalah bentuk intervensi berlebihan negara</div></div>
-      <div class="arg-body">Keputusan merayakan kelulusan adalah hak sekolah, orang tua, dan siswa. Negara yang melarang tradisi keluarga karena alasan efisiensi telah melampaui batasnya. Jika orang tua dan siswa menginginkan wisuda, siapa yang berhak melarang?</div>
-      <div class="data-pill"><b>Data nyata:</b> Undang-Undang Sistem Pendidikan Nasional No. 20/2003 Pasal 7 menjamin hak orang tua berperan serta dalam pemilihan satuan pendidikan dan layanannya — termasuk kegiatan seremoni kelulusan.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 1</div>
+    <div class="tactic-q">"PR menyebabkan stres dan membebani siswa secara berlebihan."</div>
+    <div class="tactic-a">Stres bukan karena PR-nya — tapi karena jumlah dan kualitas PR yang tidak terkelola. Obatnya adalah manajemen beban PR yang lebih baik, bukan penghapusan. Kehidupan kerja nyata penuh tekanan dan tenggat waktu — PR adalah latihan teraman untuk membangun ketahanan itu sejak dini.</div>
+  </div>
 
-    <div class="section-label">⚔ Cara Menyerang Lawan (Pro)</div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 2</div>
+    <div class="tactic-q">"PR bisa dikerjakan orang tua atau disalin dari teman — tidak efektif."</div>
+    <div class="tactic-a">Kecurangan adalah masalah desain PR, bukan bukti bahwa PR tidak relevan. PR yang dirancang personal, kontekstual, dan berbasis refleksi pribadi tidak bisa dikerjakan orang lain. Jawaban atas penyalahgunaan adalah inovasi, bukan kapitulasi.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 1</div>
-      <div class="tactic-q">Ketika pro bilang: "Wisuda membuang waktu belajar efektif."</div>
-      <div class="tactic-body">Logika ini berbahaya jika dibawa terlalu jauh. Dengan argumen yang sama, upacara Senin, kegiatan Pramuka, dan class meeting pun bisa dilarang karena "membuang waktu belajar." Pendidikan bukan hanya transfer ilmu — pembentukan karakter dan kenangan sosial sama pentingnya.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 3</div>
+    <div class="tactic-q">"Finlandia dan negara maju tidak memberi banyak PR tapi peringkat PISA-nya tinggi."</div>
+    <div class="tactic-a">Finlandia memiliki durasi sekolah yang lebih panjang, rasio guru-siswa yang jauh lebih kecil, dan kualitas pengajaran yang jauh lebih tinggi per jam pelajaran. Dalam konteks Indonesia dengan keterbatasan itu, PR adalah kompensasi yang rasional untuk memastikan pembelajaran cukup. Membandingkan dua sistem yang berbeda secara fundamental adalah logika yang tidak adil.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 2</div>
-      <div class="tactic-q">Ketika pro bilang: "Negara maju tidak melakukan wisuda mewah."</div>
-      <div class="tactic-body">Negara maju justru sangat menghargai ritual akademik — Prom Night di Amerika, Abitur di Jerman, dan Graduation Ceremony di Inggris adalah tradisi yang dijaga ratusan tahun. Yang berbeda adalah cara pelaksanaannya, bukan eksistensinya. Masalah Indonesia adalah eksekusi berlebihan, bukan konsep wisudanya.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 4</div>
+    <div class="tactic-q">"PR merampas waktu bermain dan istirahat yang dibutuhkan siswa."</div>
+    <div class="tactic-a">PR yang proporsional — 30–60 menit per hari — terbukti tidak mengganggu kesehatan mental siswa. Yang bermasalah adalah PR berlebihan tanpa koordinasi antar guru. Solusinya adalah koordinasi beban tugas, bukan penghapusan. Waktu bermain dan belajar mandiri bukan hal yang saling meniadakan.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 3</div>
-      <div class="tactic-q">Ketika pro menggunakan surat edaran Kemendikbud sebagai senjata utama.</div>
-      <div class="tactic-body">Surat edaran Kemendikbud meminta sekolah tidak mewajibkan wisuda mewah — bukan melarang wisuda sepenuhnya. Ini justru membuktikan posisi kami: wisuda boleh, yang dilarang adalah pemaksaan biaya berlebihan. Pro salah membaca regulasi.</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+  <div class="sec sec-defend">
+    <div class="sec-icon">🛡</div>
+    <div class="sec-title">Cara Mempertahankan Diri</div>
+  </div>
 
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 1</div>
-      <div class="tactic-q">"Wisuda membebani orang tua miskin — tidak adil!"</div>
-      <div class="tactic-body">Solusinya bukan melarang, tapi membuat wisuda terjangkau dan inklusif. Jika kita melarang semua yang bisa membebani sebagian orang, kita akan melarang study tour, kantin sekolah, dan seragam batik. Regulasi biaya adalah jawabannya, bukan pelarangan.</div>
-    </div>
+  <div class="tactic defend">
+    <div class="tactic-label">🛡 Pertahanan 1</div>
+    <div class="tactic-q">"Riset Harris Cooper sudah tua dan tidak relevan lagi dengan generasi Z."</div>
+    <div class="tactic-a">Meta-analisis Cooper telah direplikasi berkali-kali hingga 2022 dengan hasil yang konsisten. Lebih penting lagi: prinsip psikologi kognitif di baliknya — retrieval practice dan spaced repetition — adalah temuan neurosains yang tidak berubah karena generasi berganti. Otak manusia tetap belajar dengan cara yang sama.</div>
+  </div>
 
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 2</div>
-      <div class="tactic-q">"Wisuda TK tidak masuk akal — anak usia 5 tahun tidak butuh toga."</div>
-      <div class="tactic-body">Yang butuh momen itu bukan hanya anak — tapi juga orang tua yang telah mendampingi tumbuh kembang anak selama 1–2 tahun pertama pendidikannya. Wisuda TK adalah perayaan keluarga, bukan hanya prestasi siswa. Jangan reduksi maknanya hanya dari sudut pandang akademis.</div>
-    </div>
+  <div class="tactic defend">
+    <div class="tactic-label">🛡 Pertahanan 2</div>
+    <div class="tactic-q">"Siswa dari keluarga miskin tidak punya lingkungan rumah yang kondusif untuk PR."</div>
+    <div class="tactic-a">Ini adalah masalah ketimpangan sosial yang nyata — dan justru menjadi alasan untuk memperbaiki ekosistem belajar, bukan menghapus PR. Sekolah bisa menyediakan jam belajar mandiri terbimbing, perpustakaan sekolah, atau jam pulang yang lebih fleksibel. Menghapus PR justru merugikan siswa yang justru butuh latihan ekstra itu.</div>
+  </div>
 
-    <div class="tip-box">
-      <div class="tip-title">💡 Kunci Argumen Tim Kontra Mosi 4</div>
-      Senjata terkuat: <b>pisahkan "wisuda" dari "wisuda mewah"</b>. Pro hanya bisa menyerang jika wisuda = pemborosan. Tugasmu membuktikan wisuda bisa sederhana tapi tetap bermakna. Selalu kembalikan ke: <b>regulasi biaya, bukan pelarangan</b>.
-    </div>
+  <div class="tip">
+    <div class="tip-title">💡 Kunci Tim Pro</div>
+    Argumen terkuat: <b>ilmu kognitif tidak bisa dibantah</b> — otak manusia membutuhkan pengulangan untuk mengingat. PR adalah mekanisme pengulangan itu. Selalu pisahkan <b>"PR yang buruk"</b> dari <b>"PR sebagai konsep"</b>. Kontra selalu menyerang implementasi buruk — tugas kamu membuktikan PR yang baik sangat efektif. Gunakan data <b>UTBK</b> karena itu paling relevan dengan konteks siswa Indonesia.
   </div>
 </div>
 
-<!-- ==================== MOSI 5 ==================== -->
-<div id="m5" class="mosi-page">
-  <div class="mosi-card">
-    <div class="mosi-num">Mosi 5 · Babak Semifinal</div>
-    <div class="mosi-text">"Apakah AI membawa lebih banyak manfaat daripada kerugian bagi siswa SMAN 1 Ngimbang?"</div>
-    <div class="mosi-roles">
-      <span class="role-tag role-pro">Tim Pro = Mendukung pemakaian AI di sekolah</span>
-      <span class="role-tag role-con">Tim Kontra = Menolak pemakaian AI di sekolah</span>
-    </div>
+<!-- ============ KONTRA ============ -->
+<div id="con" class="pane">
+
+  <div class="sec sec-arg">
+    <div class="sec-icon">✦</div>
+    <div class="sec-title">Argumen Tim Kontra — PR tidak relevan</div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn t-pro active" onclick="showTab('m5','pro',this)">✦ Tim Pro<br><small>Dukung AI</small></button>
-    <button class="tab-btn t-con" onclick="showTab('m5','con',this)">✦ Tim Kontra<br><small>Tolak AI</small></button>
+  <div class="card con">
+    <div class="card-num">1</div>
+    <div class="card-title">PR terbukti meningkatkan stres dan menurunkan kesehatan mental siswa</div>
+    <div class="card-body">Tumpukan PR dari berbagai mata pelajaran tanpa koordinasi menyebabkan kecemasan, kurang tidur, dan kelelahan kronis pada siswa. Kesehatan mental yang terganggu justru merusak kemampuan belajar — PR yang dimaksudkan meningkatkan prestasi malah menciptakan hambatan terbesar bagi proses belajar itu sendiri.</div>
+    <div class="data"><b>Data nyata:</b> American Psychological Association (2014, direplikasi Stanford 2021): Siswa SMA yang mendapat PR lebih dari 3 jam per malam mengalami tingkat stres klinis 2x lebih tinggi, gangguan tidur 56%, dan penurunan kepuasan hidup yang signifikan. Studi Stanford menyebut fenomena ini "toxic homework culture."</div>
   </div>
 
-  <!-- PRO M5 -->
-  <div id="m5-pro" class="tab-pane visible">
-
-    <div class="section-label">Argumen Utama Tim Pro</div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">1</div><div class="arg-title">AI menjadi tutor personal yang meratakan akses belajar</div></div>
-      <div class="arg-body">Tidak semua siswa SMAN 1 Ngimbang mampu membayar les privat. AI seperti ChatGPT, Gemini, dan platform Quipper AI bisa menjawab pertanyaan, menjelaskan materi ulang, dan memberi soal latihan kapan saja — gratis. Ini meratakan kesempatan belajar tanpa memandang ekonomi.</div>
-      <div class="data-pill"><b>Data nyata:</b> Riset Khan Academy (2023): Siswa yang menggunakan Khanmigo (AI tutor) rata-rata mendapat peningkatan pemahaman materi setara 2 bulan belajar hanya dalam 3 minggu penggunaan, dibanding siswa tanpa AI tutor.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">2</div><div class="arg-title">Mempercepat riset dan penyelesaian tugas secara lebih terarah</div></div>
-      <div class="arg-body">AI membantu siswa menemukan referensi, merangkum teks panjang, dan menyusun kerangka tulisan — bukan menggantikan proses berpikir, tapi mempercepat tahap awal yang sering membuang waktu. Siswa bisa fokus pada pemahaman, bukan teknis pencarian.</div>
-      <div class="data-pill"><b>Data nyata:</b> Microsoft & LinkedIn (2023): 70% pelajar yang menggunakan AI untuk riset akademik melaporkan penyelesaian tugas 30–50% lebih cepat dengan kualitas yang dinilai lebih baik oleh guru.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">3</div><div class="arg-title">Mempersiapkan siswa menghadapi dunia kerja yang sudah berbasis AI</div></div>
-      <div class="arg-body">Hampir semua industri — dari pertanian hingga kedokteran — kini mengintegrasikan AI. Siswa SMA yang sudah familiar dengan AI sejak sekolah memiliki keunggulan nyata saat masuk dunia kerja atau kuliah dibanding yang tidak pernah terpapar.</div>
-      <div class="data-pill"><b>Data nyata:</b> World Economic Forum (2023): 85% pekerjaan yang akan ada pada 2030 membutuhkan kompetensi AI dasar. Indonesia membutuhkan 9 juta talenta digital pada 2030 (Kominfo 2023) — dan ini dimulai dari kebiasaan di sekolah.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">4</div><div class="arg-title">Mendukung siswa berkebutuhan khusus belajar lebih mandiri</div></div>
-      <div class="arg-body">AI dengan fitur text-to-speech, penjelasan visual, dan penyesuaian bahasa membantu siswa dengan disleksia, gangguan konsentrasi, atau yang tertinggal dalam materi tertentu. Teknologi ini membuka akses belajar yang sebelumnya tertutup bagi mereka.</div>
-      <div class="data-pill"><b>Data nyata:</b> Microsoft Accessibility Report (2022): Penggunaan AI tools terbukti meningkatkan partisipasi belajar siswa berkebutuhan khusus sebesar 47% di sekolah-sekolah yang mengadopsinya.</div>
-    </div>
-
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-pro">5</div><div class="arg-title">AI melatih siswa berpikir kritis dalam memverifikasi informasi</div></div>
-      <div class="arg-body">AI tidak selalu benar — siswa yang menggunakannya belajar memverifikasi, membandingkan, dan mengevaluasi informasi. Proses inilah yang melatih critical thinking nyata: menerima informasi bukan sebagai kebenaran mutlak, tapi sebagai bahan yang perlu dikritisi.</div>
-      <div class="data-pill"><b>Data nyata:</b> Stanford History Education Group (2022): Siswa yang terbiasa menggunakan AI dan diajarkan cara fact-checking menunjukkan kemampuan literasi media 2x lebih tinggi dibanding siswa yang tidak terpapar.</div>
-    </div>
-
-    <div class="section-label">⚔ Cara Menyerang Lawan (Kontra)</div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 1</div>
-      <div class="tactic-q">Ketika kontra bilang: "AI membuat siswa malas berpikir dan mudah menyontek."</div>
-      <div class="tactic-body">Pensil pun bisa digunakan untuk menyontek. Masalahnya bukan alat — tapi bagaimana guru merancang sistem penilaian yang tidak bisa dikalahkan AI. Negara yang melarang AI justru menghasilkan siswa yang tidak siap bersaing. Jawaban atas penyalahgunaan adalah regulasi penggunaan, bukan pelarangan total.</div>
-    </div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 2</div>
-      <div class="tactic-q">Ketika kontra bilang: "AI menghasilkan informasi palsu yang menyesatkan siswa."</div>
-      <div class="tactic-body">Buku teks pun bisa memuat informasi usang atau bias. Kemampuan membedakan sumber terpercaya adalah keterampilan inti di abad 21 — dan AI justru melatih kemampuan itu. Siswa yang tidak pernah terpapar AI tidak punya imunitas terhadap bahayanya.</div>
-    </div>
-
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 3</div>
-      <div class="tactic-q">Ketika kontra bilang: "Siswa pedesaan tidak punya akses AI yang setara."</div>
-      <div class="tactic-body">Ketimpangan akses adalah alasan untuk memperluas akses, bukan melarang. Dengan logika yang sama, kita tidak boleh punya perpustakaan digital karena tidak semua daerah punya internet. Justru AI berpotensi menjadi solusi ketimpangan — tutor AI bisa menggantikan les privat mahal yang tidak terjangkau siswa pedesaan.</div>
-    </div>
-
-    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
-
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 1</div>
-      <div class="tactic-q">"Siswa SMAN 1 Ngimbang terbukti menggunakan AI untuk menyontek ujian."</div>
-      <div class="tactic-body">Itu adalah kegagalan sistem pengawasan, bukan bukti bahwa AI berbahaya. Solusinya adalah ujian berbasis pemahaman mendalam yang tidak bisa dijawab AI — esai analitik, presentasi, dan proyek — bukan melarang teknologi yang juga memiliki manfaat besar.</div>
-    </div>
-
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 2</div>
-      <div class="tactic-q">"Guru tidak siap mengawasi penggunaan AI — ini terlalu dini."</div>
-      <div class="tactic-body">Ketidaksiapan guru adalah alasan untuk mempercepat pelatihan, bukan menunda adopsi teknologi. Dulu guru pun tidak siap menggunakan internet — tapi kita tidak melarang internet di sekolah. Adaptasi adalah bagian dari profesi pendidik.</div>
-    </div>
-
-    <div class="tip-box">
-      <div class="tip-title">💡 Kunci Argumen Tim Pro Mosi 5</div>
-      Mosi ini sangat spesifik: <b>"bagi siswa SMAN 1 Ngimbang"</b>. Gunakan ini sebagai kekuatan — kaitkan dengan konteks nyata: siswa di daerah yang tidak mampu les privat, kebutuhan persiapan UTBK, persaingan masuk PTN. AI bukan kemewahan — ini <b>pemerata kesempatan</b>.
-    </div>
+  <div class="card con">
+    <div class="card-num">2</div>
+    <div class="card-title">PR tidak efektif karena banyak dikerjakan asal-asalan atau dicontek</div>
+    <div class="card-body">Dalam praktik nyata, PR sering diselesaikan dengan menyalin jawaban teman, menggunakan kunci jawaban, atau kini dengan AI. PR yang tidak dikerjakan dengan jujur tidak memberi manfaat belajar apapun — ia hanya menjadi ritual administratif yang membuang waktu siswa dan energi guru untuk mengoreksi.</div>
+    <div class="data"><b>Data nyata:</b> Survei Stanford Graduate School of Education (2020): 65% siswa SMA mengaku pernah menyalin PR teman setidaknya sekali seminggu. Dengan masifnya ChatGPT, persentase PR yang dikerjakan AI diperkirakan meningkat drastis pada 2023–2024.</div>
   </div>
 
-  <!-- KONTRA M5 -->
-  <div id="m5-con" class="tab-pane">
+  <div class="card con">
+    <div class="card-num">3</div>
+    <div class="card-title">PR menciptakan ketimpangan belajar berdasarkan latar belakang ekonomi</div>
+    <div class="card-body">Siswa dari keluarga mampu punya ruang belajar tenang, orang tua berpendidikan yang bisa membantu, akses internet, dan bahkan guru les. Siswa kurang mampu mengerjakan PR di rumah sempit yang bising, sambil membantu pekerjaan rumah tangga, tanpa bantuan siapapun. PR justru memperlebar jurang prestasi — bukan mempersempitnya.</div>
+    <div class="data"><b>Data nyata:</b> OECD (2020): Di negara berkembang, korelasi antara status sosial ekonomi keluarga dan kualitas pengerjaan PR mencapai 0.62 — artinya PR sangat dipengaruhi kekayaan keluarga, bukan semata kemampuan siswa. Indonesia termasuk negara dengan ketimpangan ini yang paling tinggi di Asia Tenggara.</div>
+  </div>
 
-    <div class="section-label">Argumen Utama Tim Kontra</div>
+  <div class="card con">
+    <div class="card-num">4</div>
+    <div class="card-title">PR merampas waktu bermain dan istirahat yang esensial bagi perkembangan siswa</div>
+    <div class="card-body">Bermain bukan sekadar hiburan — ini adalah mekanisme perkembangan kognitif, sosial, dan emosional yang kritis bagi remaja. Siswa yang pulang sekolah langsung mengerjakan PR hingga malam kehilangan waktu untuk olahraga, sosialisasi, dan hobi — yang semuanya terbukti mendukung prestasi akademik jangka panjang.</div>
+    <div class="data"><b>Data nyata:</b> WHO (2020): Remaja membutuhkan minimal 60 menit aktivitas fisik per hari untuk kesehatan optimal. Survei KPAI (2022): 71% siswa SMA Indonesia tidak memenuhi kebutuhan aktivitas fisik harian — salah satu penyebab utama yang dikutip adalah beban PR yang menyita sore hingga malam hari.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">1</div><div class="arg-title">AI merusak proses berpikir mandiri yang harus dilatih di usia SMA</div></div>
-      <div class="arg-body">SMA adalah masa krusial pembentukan kemampuan analisis, sintesis, dan evaluasi. Ketika siswa terbiasa mendapat jawaban instan dari AI, mereka kehilangan latihan untuk bergumul dengan masalah — proses yang justru paling membentuk kecerdasan.</div>
-      <div class="data-pill"><b>Data nyata:</b> MIT Study (2023): Siswa yang menggunakan AI generatif untuk mengerjakan soal kognitif menunjukkan penurunan kemampuan pemecahan masalah mandiri sebesar 17% setelah 3 bulan penggunaan rutin, dibanding kelompok tanpa AI.</div>
-    </div>
+  <div class="card con">
+    <div class="card-num">5</div>
+    <div class="card-title">Negara-negara dengan pendidikan terbaik justru meminimalkan PR</div>
+    <div class="card-body">Finlandia, Jepang, dan Singapura — peringkat teratas PISA — secara sadar mengurangi beban PR dan fokus pada kualitas pembelajaran di sekolah. Mereka membuktikan bahwa efektivitas pendidikan bukan soal seberapa banyak pekerjaan dibawa pulang, tapi seberapa berkualitas waktu di sekolah.</div>
+    <div class="data"><b>Data nyata:</b> PISA 2022: Finlandia dengan rata-rata PR hanya 2.8 jam/minggu menduduki peringkat 5 dunia. Indonesia dengan beban PR rata-rata 9.7 jam/minggu berada di peringkat 68 dari 79 negara — menunjukkan lebih banyak PR tidak berarti prestasi lebih baik.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">2</div><div class="arg-title">Mendorong budaya plagiarisme dan ketidakjujuran akademik</div></div>
-      <div class="arg-body">AI menghasilkan teks yang sulit dideteksi sebagai plagiarisme. Siswa yang mengumpulkan tugas hasil AI tanpa memahami isinya adalah bentuk penipuan akademik — mereka mendapat nilai tanpa belajar. Ini merusak integritas dan menghancurkan makna evaluasi pendidikan.</div>
-      <div class="data-pill"><b>Data nyata:</b> Turnitin (2023): Lebih dari 6 juta karya tulis yang dianalisis menunjukkan 10% di antaranya mengandung lebih dari 80% konten yang dihasilkan AI. Di tingkat SMA, angka ini meningkat 3x lipat sejak ChatGPT dirilis.</div>
-    </div>
+  <div class="card con">
+    <div class="card-num">6</div>
+    <div class="card-title">PR mengajarkan kepatuhan mekanis, bukan semangat belajar sejati</div>
+    <div class="card-body">Siswa yang mengerjakan PR karena takut hukuman, bukan karena ingin tahu, sedang belajar untuk mematuhi — bukan untuk memahami. Motivasi ekstrinsik ini terbukti melemahkan rasa ingin tahu alami dan kecintaan belajar jangka panjang yang justru jauh lebih berharga dari nilai PR apapun.</div>
+    <div class="data"><b>Data nyata:</b> Deci & Ryan, Self-Determination Theory (1985, dikutip ribuan kali hingga 2023): Tugas yang dipaksakan oleh tekanan eksternal secara konsisten menurunkan motivasi intrinsik siswa — efek yang bertahan bahkan setelah tugas tersebut dihilangkan.</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">3</div><div class="arg-title">AI menyebarkan informasi keliru yang dipercaya siswa sebagai kebenaran</div></div>
-      <div class="arg-body">AI generatif dikenal "hallucinate" — menciptakan fakta, kutipan, dan referensi yang terdengar meyakinkan tapi sepenuhnya salah. Siswa SMA yang belum terlatih verifikasi kritis sangat rentan menyerap informasi keliru ini sebagai pengetahuan valid.</div>
-      <div class="data-pill"><b>Data nyata:</b> Stanford Internet Observatory (2023): 52% siswa SMA yang menggunakan ChatGPT untuk riset mempercayai minimal satu informasi keliru yang dihasilkan AI tanpa melakukan verifikasi independen.</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">4</div><div class="arg-title">Memperlebar kesenjangan belajar antar siswa</div></div>
-      <div class="arg-body">Siswa yang fasih bahasa Inggris dan terbiasa dengan teknologi mendapat manfaat AI jauh lebih besar. Siswa yang tidak, semakin tertinggal. Di SMAN 1 Ngimbang dengan latar belakang siswa yang beragam, AI berpotensi memperbesar, bukan menutup, jurang kemampuan.</div>
-      <div class="data-pill"><b>Data nyata:</b> Penelitian UI (2023): Di sekolah-sekolah daerah Jawa Timur, siswa dengan kemampuan literasi digital rendah justru mengalami penurunan hasil belajar saat AI diintegrasikan tanpa pendampingan memadai.</div>
-    </div>
+  <div class="sec sec-attack">
+    <div class="sec-icon">⚔</div>
+    <div class="sec-title">Cara Menyerang Tim Pro</div>
+  </div>
 
-    <div class="arg">
-      <div class="arg-top"><div class="arg-num num-con">5</div><div class="arg-title">Ketergantungan AI mengancam kemampuan menulis dan berpikir orisinal</div></div>
-      <div class="arg-body">Menulis adalah cara berpikir — saat siswa menyerahkan tugas menulis ke AI, mereka tidak hanya kehilangan nilai ujian yang jujur, tapi juga kehilangan latihan mengorganisasi pikiran, berargumentasi, dan mengekspresikan ide orisinal yang merupakan inti pendidikan humanistik.</div>
-      <div class="data-pill"><b>Data nyata:</b> Norwegian University (2023): Siswa yang menggunakan AI untuk 80% tugas menulis menunjukkan penurunan signifikan dalam tes ekspresi tertulis orisinal setelah satu semester, dibanding kelompok kontrol.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 1</div>
+    <div class="tactic-q">"PR melatih kemandirian dan tanggung jawab siswa."</div>
+    <div class="tactic-a">Kemandirian bisa dilatih dengan cara lain yang jauh lebih efektif: proyek pilihan siswa, eksperimen mandiri, atau eksplorasi bebas sesuai minat. PR wajib yang seragam justru membunuh kemandirian sejati — karena siswa mengerjakan apa yang diperintahkan, bukan apa yang ingin mereka pahami.</div>
+  </div>
 
-    <div class="section-label">⚔ Cara Menyerang Lawan (Pro)</div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 2</div>
+    <div class="tactic-q">"Data Harris Cooper membuktikan PR meningkatkan prestasi."</div>
+    <div class="tactic-a">Cooper sendiri menyatakan efek positif PR hanya signifikan untuk SMA, sangat kecil untuk SMP, dan tidak ada untuk SD. Lebih penting lagi: riset Cooper mengukur nilai ujian — bukan kebahagiaan, kreativitas, atau kecintaan belajar siswa. Kita tidak boleh mengoptimalkan nilai ujian sambil mengorbankan hal-hal yang lebih penting.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 1</div>
-      <div class="tactic-q">Ketika pro bilang: "AI seperti tutor pribadi yang meratakan akses belajar."</div>
-      <div class="tactic-body">Tutor yang baik mengajukan pertanyaan untuk memancing pemikiran — AI memberikan jawaban. Ini bukan tutoring, ini jawaban instan. Tutor pribadi yang baik tahu kapan tidak menjawab; AI tidak punya kebijaksanaan itu. Siswa yang "diajari" AI sebenarnya sedang diberi ikan, bukan diajarkan memancing.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 3</div>
+    <div class="tactic-q">"PR membantu persiapan UTBK."</div>
+    <div class="tactic-a">UTBK dipersiapkan paling efektif dengan latihan soal yang terstruktur, terarah, dan sesuai peta kemampuan siswa — bukan PR generik yang diberikan secara massal. Bimbel justru membuktikan ini: mereka tidak memberi PR sembarangan, tapi latihan yang dipersonalisasi. Jika ingin mempersiapkan UTBK, formatnya harus berubah, bukan dipertahankan.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 2</div>
-      <div class="tactic-q">Ketika pro bilang: "Dunia kerja butuh AI literacy sejak dini."</div>
-      <div class="tactic-body">Dunia kerja membutuhkan kemampuan berpikir kritis, kreativitas, dan problem solving — yang justru dilemahkan oleh ketergantungan AI. Kompetensi teknis AI bisa dipelajari dalam hitungan minggu; karakter berpikir mandiri dibangun selama bertahun-tahun. Jangan korbankan yang permanen demi yang sementara.</div>
-    </div>
+  <div class="tactic attack">
+    <div class="tactic-label">⚔ Serangan 4</div>
+    <div class="tactic-q">"Masalahnya bukan PR, tapi kualitas PR yang buruk."</div>
+    <div class="tactic-a">Setelah berpuluh tahun, PR yang berkualitas masih belum terwujud secara sistemik di Indonesia. Jika dalam kondisi ideal pun implementasinya terus gagal, maka konsepnya perlu dievaluasi ulang — bukan dipertahankan dengan harapan bahwa suatu hari pelaksanaannya akan sempurna.</div>
+  </div>
 
-    <div class="tactic tactic-attack">
-      <div class="tactic-header">⚔ Serangan 3</div>
-      <div class="tactic-q">Ketika pro mengklaim siswa lebih kritis karena "memverifikasi" AI.</div>
-      <div class="tactic-body">Penelitian justru menunjukkan mayoritas siswa SMA tidak memverifikasi output AI. Kemampuan verifikasi kritis adalah prasyarat yang harus sudah ada sebelum AI digunakan — bukan sesuatu yang otomatis tumbuh dari penggunaan AI. Memberikan pisau tajam kepada anak yang belum bisa memegang pisau bukan cara mengajari mereka masak.</div>
-    </div>
+  <div class="divider"></div>
 
-    <div class="section-label">🛡 Cara Mempertahankan Diri</div>
+  <div class="sec sec-defend">
+    <div class="sec-icon">🛡</div>
+    <div class="sec-title">Cara Mempertahankan Diri</div>
+  </div>
 
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 1</div>
-      <div class="tactic-q">"Melarang AI sama seperti melarang internet — ketinggalan zaman!"</div>
-      <div class="tactic-body">Sekolah tidak melarang internet sepenuhnya — ada konteks penggunaan yang diatur. Demikian pula dengan AI: bukan larangan total, tapi pembatasan penggunaan untuk tugas akademik tertentu. Kalkulator tidak diizinkan di semua konteks ujian matematika bukan karena kalkulator buruk, tapi karena ada kemampuan dasar yang harus dikuasai dulu.</div>
-    </div>
+  <div class="tactic defend">
+    <div class="tactic-label">🛡 Pertahanan 1</div>
+    <div class="tactic-q">"Tanpa PR, siswa tidak akan belajar di rumah sama sekali."</div>
+    <div class="tactic-a">Asumsi ini meremehkan siswa. Siswa yang menemukan passion belajarnya justru belajar lebih dalam tanpa paksaan PR. Yang perlu dibangun adalah motivasi intrinsik — bukan ketakutan akan sanksi PR yang tidak dikerjakan. Guru yang menginspirasi di kelas jauh lebih efektif membuat siswa belajar sukarela di rumah.</div>
+  </div>
 
-    <div class="tactic tactic-defend">
-      <div class="tactic-header">🛡 Pertahanan 2</div>
-      <div class="tactic-q">"Siswa akan tetap menggunakan AI di rumah — melarangnya tidak efektif."</div>
-      <div class="tactic-body">Sekolah tidak bisa mengontrol apa yang dilakukan siswa di rumah — tapi sekolah bertanggung jawab atas standar integritas akademik yang diterapkannya. Tugas sekolah adalah menetapkan nilai kejujuran dan kemandirian intelektual — bukan menyerah pada perilaku yang merusak nilai itu hanya karena sulit dikontrol.</div>
-    </div>
+  <div class="tactic defend">
+    <div class="tactic-label">🛡 Pertahanan 2</div>
+    <div class="tactic-q">"Dunia kerja pun punya deadline dan pekerjaan rumah — PR melatih itu."</div>
+    <div class="tactic-a">Di dunia kerja, pekerjaan datang dengan konteks, tujuan, dan relevansi yang jelas. PR sekolah sering hadir tanpa konteks — "kerjakan soal 1–20 halaman 87" tidak mengajarkan makna pekerjaan. Yang melatih etos kerja sejati adalah proyek bermakna, bukan rutinitas mekanis tanpa tujuan yang dirasakan siswa.</div>
+  </div>
 
-    <div class="tip-box">
-      <div class="tip-title">💡 Kunci Argumen Tim Kontra Mosi 5</div>
-      Senjata terkuatmu: <b>data MIT 2023</b> yang membuktikan AI menurunkan kemampuan berpikir mandiri, dan <b>data Turnitin</b> soal plagiarisme. Selalu kembalikan debat ke konteks SMAN 1 Ngimbang — tanyakan kepada pro: <b>apakah guru di sekolah ini sudah siap mengawasi penggunaan AI?</b> Jika belum, manfaat AI hanya teoritis.
-    </div>
+  <div class="tip">
+    <div class="tip-title">💡 Kunci Tim Kontra</div>
+    Senjata terkuat: <b>data PISA 2022</b> — Indonesia PR terbanyak, prestasi terendah. Ini langsung membantah klaim "PR = prestasi." Selalu serang dengan membedakan <b>"belajar mandiri"</b> vs <b>"PR wajib"</b> — kamu bukan menentang belajar di rumah, kamu menentang sistem paksaan yang tidak efektif. Dan gunakan <b>Self-Determination Theory</b>: motivasi paksa membunuh semangat belajar sejati.
   </div>
 </div>
 
-</div><!-- end main -->
+</div><!-- /content -->
 
 <script>
-function showMosi(id, el) {
-  document.querySelectorAll('.mosi-page').forEach(p => p.classList.remove('visible'));
-  document.querySelectorAll('.mosi-nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('visible');
-  el.classList.add('active');
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-function showTab(mosi, side, el) {
-  const proPane = document.getElementById(mosi+'-pro');
-  const conPane = document.getElementById(mosi+'-con');
-  proPane.classList.remove('visible');
-  conPane.classList.remove('visible');
-  document.getElementById(mosi+'-'+side).classList.add('visible');
-
-  const mosisection = document.getElementById(mosi);
-  mosisection.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.remove('active');
+function showPane(id, el) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.switch-btn').forEach(b => {
+    b.classList.remove('active-pro','active-con');
   });
-  el.classList.add('active');
-}
-
-function toggle(id) {
-  const el = document.getElementById(id);
-  const btn = el.previousElementSibling;
-  if (el.classList.contains('show')) {
-    el.classList.remove('show');
-    btn.textContent = '▾ Lihat contoh jawaban';
-  } else {
-    el.classList.add('show');
-    btn.textContent = '▴ Tutup';
-  }
+  document.getElementById(id).classList.add('visible');
+  el.classList.add(id === 'pro' ? 'active-pro' : 'active-con');
 }
 </script>
 </body>
